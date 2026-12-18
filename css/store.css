@@ -322,8 +322,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* tightening */
 #app { padding-top: 16px; }
-.hero-body { max-width: 560px; justify-self: start; order: 1; }
-.hero-cover { order: 2; }
+.hero-body { max-width: 560px; justify-self: start; }
 .spec { max-width: 480px; }
 .book-info { max-width: 640px; }
 .book-buy { max-width: 480px; }
