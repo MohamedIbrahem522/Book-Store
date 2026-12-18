@@ -248,10 +248,10 @@
   }
   /* staff notes: what a bookseller would say about a specific book */
   var PICKS = {
-    6:  { ar: "لو عايز تبدأ مع محفوظ، ابدأ من هنا", en: "Start here if you have never read Mahfouz" },
-    9:  { ar: "تقيل شوية، بس هيغيّر طريقة تفكيرك", en: "Slow going, but it changes how you think" },
-    14: { ar: "الأطفال بيطلبوها كل ليلة", en: "The one the kids ask for every night" },
-    25: { ar: "اقرا المقتطف الأول، وبعدين قرر", en: "Read the sample first, then decide" }
+    6:  { ar: "أقصر رواية لمحفوظ تقريبًا: ١٥٨ صفحة", en: "One of Mahfouz's shortest: 158 pages" },
+    9:  { ar: "٥٩٢ صفحة، خدها على مهل", en: "592 pages, take it slowly" },
+    14: { ar: "٣٢ صفحة، مكتوبة تتقرأ بصوت عالٍ", en: "32 pages, written to be read aloud" },
+    25: { ar: "فيه مقتطف حقيقي جوه، اقراه الأول", en: "A real excerpt is inside, read it first" }
   };
 
   function pickCard(b) {
