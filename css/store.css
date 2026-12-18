@@ -1193,6 +1193,46 @@ body::after {
    The designer credit carries the site's own accent, so it reads as a
    signature rather than another footer link.
    ========================================================================= */
-.foot-in .foot-credit { color: var(--a1); font-weight: 700; }
-[data-theme="light"] .foot-in .foot-credit { color: color-mix(in srgb, var(--a1) 86%, #000); }
-.foot-in .foot-credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* lit: the bright accent in both themes, with a soft warm halo behind it */
+.foot-in .foot-credit {
+  color: #ff6b3d; font-weight: 800;
+  text-shadow: 0 0 12px rgba(255, 107, 61, .55), 0 0 26px rgba(255, 107, 61, .30);
+}
+[data-theme="light"] .foot-in .foot-credit {
+  color: #ff6b3d;
+  text-shadow: 0 0 14px rgba(226, 84, 44, .40), 0 1px 0 rgba(26, 21, 18, .14);
+}
+.foot-in .foot-credit:hover {
+  text-decoration: underline; text-underline-offset: 3px;
+  text-shadow: 0 0 14px rgba(255, 107, 61, .70), 0 0 30px rgba(255, 107, 61, .40);
+}
+
+/* =========================================================================
+   Language switch: a real two-segment control, the active one filled, the
+   same height as the header's other buttons.
+   ========================================================================= */
+.topbar-tools .lang-switch {
+  width: auto; height: 34px; padding: 3px;
+  display: inline-flex; align-items: center; gap: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border: 1px solid var(--line-2);
+  font-family: var(--latin); font-size: 12px; font-weight: 700;
+  color: var(--ink-soft);
+}
+.topbar-tools .lang-switch:hover { background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); }
+.topbar-tools .lang-switch span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 32px; height: 26px; padding-inline: 7px;
+  border-radius: 999px; opacity: .62; color: inherit;
+  transition: background .18s, color .18s, opacity .18s;
+}
+.topbar-tools .lang-switch span[data-lang="ar"] { font-family: var(--body); font-size: 13px; }
+.topbar-tools .lang-switch span + span { margin-inline-start: 0; }
+.topbar-tools .lang-switch span.is-on {
+  opacity: 1; background: var(--ink); color: var(--paper);
+}
+@media (max-width: 899px) {
+  .topbar-tools .lang-switch { height: 34px; padding: 3px; font-size: 11.5px; }
+  .topbar-tools .lang-switch span { min-width: 29px; height: 26px; padding-inline: 6px; }
+}
