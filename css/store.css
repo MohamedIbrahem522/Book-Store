@@ -1171,3 +1171,8 @@ body::after {
 @media (max-width: 899px) {
   .feature-fig a::after { height: 21px; }
 }
+
+/* desktop: the search block spans the same width as the hero and the rows */
+@media (min-width: 900px) {
+  .shopbar .search { max-width: none; }
+}
