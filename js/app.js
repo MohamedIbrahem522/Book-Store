@@ -222,7 +222,8 @@
   function cover(b, size) {
     var c = catOf(b.cat);
     var title = state.lang === "ar" ? b.ar : b.en;
-    return '<div class="cover cover--' + c.key + (size === "lg" ? " cover--lg" : "") + '">' +
+    var variant = "v" + (b.id % 5);
+    return '<div class="cover cover--' + c.key + " " + variant + (size === "lg" ? " cover--lg" : "") + '">' +
       '<span class="cover-spine"></span>' +
       '<span class="cover-frame">' +
       '<span class="cover-rule"></span>' +
