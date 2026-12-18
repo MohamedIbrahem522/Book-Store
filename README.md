@@ -2,8 +2,8 @@
 
 An Arabic/English bookshop storefront: a single-page demo store in plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
-**Live:** https://mohamedibrahem522.github.io/Book-Store/
-Vercel mirror: https://book-store-7gck.vercel.app/
+- **Live:** https://mohamedibrahem522.github.io/Book-Store/
+- **Vercel mirror:** https://book-store-7gck.vercel.app/
 
 ![Book Store home page in dark mode](docs/preview.png)
 
