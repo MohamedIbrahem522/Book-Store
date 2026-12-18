@@ -274,12 +274,36 @@
   /* the shelf a row of books stands on: one plank per row, pinned to the covers' feet */
   function fitShelves() {
     document.querySelectorAll(".shelfrow").forEach(function (row) {
-      var cover = row.querySelector(".tile-cover");
-      if (!cover) return;
-      var drop = row.getBoundingClientRect().bottom - cover.getBoundingClientRect().bottom;
+      var covers = [].slice.call(row.querySelectorAll(".tile-cover"));
+      if (!covers.length) return;
+      /* books come in different sizes, so stand them all on the same line:
+         pad the shorter covers at the top until every foot meets the board */
+      covers.forEach(function (c) { c.style.paddingTop = "0px"; });
+      var hs = covers.map(function (c) {
+        var r = c.getBoundingClientRect();
+        /* before a cover loads its box still has its 2:3 ratio, so width is a safe fallback */
+        return r.height || r.width * 1.5;
+      });
+      var maxH = Math.max.apply(null, hs);
+      covers.forEach(function (c, i) {
+        var pad = Math.round(maxH - hs[i]);
+        c.style.paddingTop = pad > 0 ? pad + "px" : "0px";
+        /* a staff note is taped to the book, not to the space above it */
+        var note = c.querySelector(".pick");
+        if (note) note.style.top = (pad - 8) + "px";
+      });
+      var drop = row.getBoundingClientRect().bottom - covers[0].getBoundingClientRect().bottom;
       row.style.setProperty("--cap", Math.max(0, Math.round(drop) - 1) + "px");
     });
   }
+  var fitTimer;
+  function scheduleFit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitShelves, 140); }
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("load", scheduleFit);
+  /* covers are lazy, so re-stand the books whenever one arrives */
+  document.addEventListener("load", function (e) {
+    if (e.target && e.target.tagName === "IMG") scheduleFit();
+  }, true);
 
   /* ---------- views ---------- */
   function homeView() {
