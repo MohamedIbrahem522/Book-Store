@@ -1207,6 +1207,14 @@ body::after {
     radial-gradient(60% 100% at 50% 0%, rgba(0, 0, 0, .88), rgba(0, 0, 0, .4) 56%, rgba(0, 0, 0, 0) 86%),
     linear-gradient(180deg, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, 0) 100%);
 }
+/* desktop: the hero board runs the same length as the cover-row boards, so
+   the two shelf lines read as one system */
+@media (min-width: 900px) {
+  .hero-board {
+    margin-inline: calc(-1 * min(160px, max(0px, (100vw - 1240px) / 2)) - 10px);
+  }
+}
+
 @media (max-width: 899px) {
   /* one column: the board follows the book directly, then the text */
   .feature-in { row-gap: 0; }
