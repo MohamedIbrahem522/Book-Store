@@ -86,6 +86,66 @@
     tabHome: "Home", tabBooks: "Books", tabSearch: "Search", tabCart: "Cart"
   });
 
+
+  /* If the page still ships the previous markup (a deploy that has not run yet),
+     build the current shell in place so the design never depends on the HTML file. */
+  function ensureShell() {
+    var head = document.querySelector("header");
+    if (head && !head.classList.contains("topbar")) {
+      head.className = "topbar";
+      head.id = "topbar";
+      head.innerHTML =
+        '<div class="shell topbar-in">' +
+          '<a class="brand" href="#/" aria-label="Book Store">' +
+            '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h6a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H4z" fill="currentColor"/><path d="M20 5.5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z" fill="currentColor" opacity=".45"/></svg></span>' +
+            '<span class="brand-name">Book<span>Store</span></span></a>' +
+          '<form class="search" id="searchForm" role="search">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>' +
+            '<input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="ابحث عن كتاب أو مؤلف" aria-label="بحث">' +
+            '<select id="searchCat" aria-label="القسم"></select></form>' +
+          '<div class="topbar-tools">' +
+            '<button class="icon-btn lang-switch" id="langSwitch" type="button" aria-label="تبديل اللغة"><span data-lang="ar">ع</span><span data-lang="en">EN</span></button>' +
+            '<button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">' +
+              '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>' +
+              '<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>' +
+            '<a class="cart-pill" href="#/cart" aria-label="السلة">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2.2l2.3 10.4h9.3L20 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg>' +
+              '<span class="cart-count" id="cartCount">0</span></a>' +
+          '</div></div><div class="shell chips" id="chipRow"></div>';
+    }
+    if (!document.getElementById("tabbar")) {
+      var nav = document.createElement("nav");
+      nav.className = "tabbar"; nav.id = "tabbar";
+      nav.setAttribute("aria-label", "تنقل سريع");
+      nav.innerHTML =
+        '<a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span data-i18n="tabHome">الرئيسية</span></a>' +
+        '<a href="#/books" data-tab="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H4zM20 5.5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z"/></svg><span data-i18n="tabBooks">الكتب</span></a>' +
+        '<button type="button" data-tab="search" id="tabSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg><span data-i18n="tabSearch">البحث</span></button>' +
+        '<a href="#/cart" data-tab="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2.2l2.3 10.4h9.3L20 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg><span data-i18n="tabCart">السلة</span><b class="tab-badge" id="tabCount">0</b></a>';
+      document.body.appendChild(nav);
+    }
+    var foot = document.querySelector("footer");
+    if (foot && !foot.querySelector(".foot-brand")) {
+      foot.className = "foot";
+      foot.innerHTML =
+        '<div class="shell foot-in"><div class="foot-brand"><span class="brand-name">Book<span>Store</span></span>' +
+        '<p data-i18n="footAbout">متجر كتب عربي وإنجليزي: روايات وتطوير ذات وكتب أطفال وتعليمي ودين وتاريخ، بأسعار بالجنيه المصري.</p>' +
+        '<a class="foot-credit" href="https://my-portfolio-gamma-five-35.vercel.app/" target="_blank" rel="noopener"><span data-i18n="creditLabel">تصميم وتطوير:</span> محمد إبراهيم</a></div>' +
+        '<div><h4 data-i18n="footShop">المتجر</h4><a href="#/books" data-i18n="allBooks">كل الكتب</a><a href="#/books?cat=novels" data-i18n="catNovels">روايات</a><a href="#/books?cat=kids" data-i18n="catKids">كتب أطفال</a><a href="#/books?cat=study" data-i18n="catStudy">تعليمي</a></div>' +
+        '<div><h4 data-i18n="footHelp">المساعدة</h4><a href="#" data-i18n="footShipping">الشحن والتوصيل</a><a href="#" data-i18n="footReturns">الاستبدال والاسترجاع</a><a href="#" data-i18n="footContact">تواصل معنا</a></div>' +
+        '<div><h4 data-i18n="footContactTitle">تواصل</h4><a href="mailto:support@bookstore.example">support@bookstore.example</a><a href="tel:0000000010" dir="ltr">0000 0000 010</a><p class="foot-hours" data-i18n="footHours">السبت - الخميس، 10:00-18:00</p></div></div>' +
+        '<div class="shell foot-base"><span>Book Store 2026 ©</span><span data-i18n="disclaimer">موقع ديمو للعرض فقط — الأسعار والمخزون بيانات تجريبية، ولا تتم أي عمليات شراء حقيقية.</span></div>';
+    }
+    if (!document.getElementById("toast")) {
+      var t2 = document.createElement("div");
+      t2.className = "toast"; t2.id = "toast"; t2.setAttribute("role", "status");
+      document.body.appendChild(t2);
+    }
+    document.body.classList.add("app-shell");
+  }
+
+  ensureShell();
+
   function t(k) { return (T[lang] && T[lang][k]) || T.ar[k] || k; }
   function catOf(key) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].key === key) return CATEGORIES[i]; return CATEGORIES[0]; }
   function book(id) { for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i]; return null; }
@@ -140,7 +200,7 @@
   }
   function priceBlock(b) {
     return '<span class="price"><b>' + money(finalPrice(b)) + '<i>' + t("egp") + '</i></b>' +
-      (b.off ? '<s>' + money(b.price) + '</s><span class="off">-' + b.off + '%</span>' : '') + '</span>';
+      (b.off ? '<s>' + money(b.price) + '</s><span class="off">' + t("off") + ' ' + b.off + '%</span>' : '') + '</span>';
   }
   function tile(b) {
     return '<a class="tile" href="#/book/' + b.id + '">' +
@@ -287,7 +347,7 @@
           '<h1>' + esc(title(b)) + '</h1>' +
           '<p class="book-author">' + esc(author(b)) + '</p>' +
           '<div class="book-price"><b>' + money(finalPrice(b)) + '<i>' + t("egp") + '</i></b>' +
-            (b.off ? '<s>' + money(b.price) + '</s><span class="off">-' + b.off + '%</span>' : '') + '</div>' +
+            (b.off ? '<s>' + money(b.price) + '</s><span class="off">' + t("off") + ' ' + b.off + '%</span>' : '') + '</div>' +
           '<p class="stock ' + stockCls + '">' + esc(stockTxt) + '</p>' +
           '<div class="buy-row">' +
             '<div class="qty"><button type="button" data-q="-1" aria-label="-">−</button>' +
