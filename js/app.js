@@ -279,6 +279,7 @@
     BOOKS.forEach(function (b) { counts[b.cat] = (counts[b.cat] || 0) + 1; });
 
     return '<div class="wrap">' +
+      '<h1 class="sr-only">' + (state.lang === "ar" ? "متجر كتب عربي وإنجليزي" : "Arabic and English bookshop") + "</h1>" +
       '<div class="promo"><span class="promo-tag">' + T2.deals + "</span><p>" +
       (state.lang === "ar"
         ? "خصم لحد 20% على كتب مختارة · دفع عند الاستلام في القاهرة والجيزة · متجر ديمو مش بيبيع"
@@ -308,13 +309,13 @@
       priceBlock(featuredPick) +
       '<div class="featured-actions"><button class="btn btn-accent" type="button" data-add="' + featuredPick.id + '">' + T2.addToCart + "</button>" +
       '<a class="btn btn-ghost" href="#/book/' + featuredPick.id + '">' + (state.lang === "ar" ? "شوف التفاصيل" : "View details") + "</a></div>" +
-      "</div>" +
       '<dl class="featured-facts">' +
-      "<div><dt>" + T2.author + "</dt><dd>" + esc(primaryAuthor(featuredPick)) + "</dd></div>" +
       "<div><dt>" + T2.category2 + "</dt><dd>" + esc(catOf(featuredPick.cat)[state.lang]) + "</dd></div>" +
       "<div><dt>" + T2.pages + "</dt><dd>" + featuredPick.pages + "</dd></div>" +
       "<div><dt>" + T2.stock + "</dt><dd>" + T2.stockCount(featuredPick.stock) + "</dd></div>" +
-      "</dl></section>" +
+      "</dl>" +
+      "</div>" +
+      "</section>" +
       '<div class="block-head"><h2>' + T2.deals + '</h2><a href="#/books">' + T2.seeAll + "</a></div>" +
       '<div class="deal-row">' + deals.map(function (b) {
         return '<a class="deal" href="#/book/' + b.id + '">' + cover(b) +
