@@ -601,7 +601,8 @@ body::after {
 .tile:nth-child(5n+4) { --lean: -.6deg; }
 .tile:nth-child(3n) { flex-basis: 160px; }
 .tile:nth-child(5n+2) { flex-basis: 184px; }
-.rail { align-items: flex-end; }
+/* books are stood up from the same line: tiles start together, covers are padded to a common foot */
+.rail { align-items: flex-start; }
 
 /* the wall of new arrivals is two shelves */
 .wall-in { row-gap: 26px; }
