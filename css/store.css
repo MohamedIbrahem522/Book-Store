@@ -553,7 +553,7 @@ body::after {
 .shelfrow { position: relative; }
 .shelfrow::after {
   content: ""; position: absolute; z-index: 0; inset-inline: -4px;
-  bottom: calc(var(--cap, 132px) - var(--board));
+  bottom: calc(var(--cap, 132px) - var(--board) + 2px);
   height: var(--board);
   background-image: var(--wood-grain),
     linear-gradient(180deg,
