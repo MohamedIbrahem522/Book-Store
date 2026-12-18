@@ -78,14 +78,14 @@
   var state = { q: "", cat: "", inStock: false, sort: "default" };
 
   Object.assign(T.ar, {
-    sample: "اقرأ مقتطف", shelfKicker: "رفّ مختار",
+    sample: "اقرأ مقتطف", shelfKicker: "رفّ مختار", pickLabel: "كلمة من المكتبة",
     tabHome: "الرئيسية", tabBooks: "الكتب", tabSearch: "البحث", tabCart: "السلة",
     readerNote: "نبذة الكتاب — المقتطف الكامل غير متاح في هذه النسخة التجريبية.",
     readerSource: "النص الأصلي من", readerArabicOnly: "المقتطف بالعربية الأصلية.",
     pageOf: "صفحة", ofWord: "من", prev: "السابق", next: "التالي", close: "إغلاق"
   });
   Object.assign(T.en, {
-    sample: "Read a sample", shelfKicker: "A shelf for you",
+    sample: "Read a sample", shelfKicker: "A shelf for you", pickLabel: "Staff note",
     tabHome: "Home", tabBooks: "Books", tabSearch: "Search", tabCart: "Cart",
     readerNote: "Publisher note — the full excerpt is not included in this demo.",
     readerSource: "Original text from", readerArabicOnly: "The excerpt is in the original Arabic.",
@@ -229,7 +229,7 @@
   }
   function tile(b) {
     return '<a class="tile" href="#/book/' + b.id + '">' +
-      '<span class="tile-cover">' + coverImg(b) + '</span>' +
+      '<span class="tile-cover">' + coverImg(b) + pickCard(b) + '</span>' +
       '<span class="tile-title">' + esc(title(b)) + '</span>' +
       '<span class="tile-author">' + esc(author(b)) + '</span>' +
       '<span class="tile-price">' + priceBlock(b) + '</span></a>';
@@ -246,6 +246,20 @@
         '</div>' +
       '</div></div>';
   }
+  /* staff notes: what a bookseller would say about a specific book */
+  var PICKS = {
+    6:  { ar: "لو عايز تبدأ مع محفوظ، ابدأ من هنا", en: "Start here if you have never read Mahfouz" },
+    9:  { ar: "تقيل شوية، بس هيغيّر طريقة تفكيرك", en: "Slow going, but it changes how you think" },
+    14: { ar: "الأطفال بيطلبوها كل ليلة", en: "The one the kids ask for every night" },
+    25: { ar: "اقرا المقتطف الأول، وبعدين قرر", en: "Read the sample first, then decide" }
+  };
+
+  function pickCard(b) {
+    var pk = PICKS[b.id];
+    if (!pk) return "";
+    return '<span class="pick"><i>' + esc(t("pickLabel")) + '</i>' + esc(pk[lang] || pk.ar) + "</span>";
+  }
+
   function secHead(kicker, titleTxt, subTxt, href, linkTxt) {
     return '<div class="sec-head"><div>' +
       (kicker ? '<span class="kicker"><i></i>' + esc(kicker) + '</span>' : '') +
@@ -254,7 +268,17 @@
       '</div>' + (href ? '<a class="sec-link" href="' + href + '">' + esc(linkTxt) + '</a>' : '') + '</div>';
   }
   function railHtml(list) {
-    return '<div class="rail">' + list.map(tile).join("") + '</div>';
+    return '<div class="shelfrow"><div class="rail">' + list.map(tile).join("") + '</div></div>';
+  }
+
+  /* the shelf a row of books stands on: one plank per row, pinned to the covers' feet */
+  function fitShelves() {
+    document.querySelectorAll(".shelfrow").forEach(function (row) {
+      var cover = row.querySelector(".tile-cover");
+      if (!cover) return;
+      var drop = row.getBoundingClientRect().bottom - cover.getBoundingClientRect().bottom;
+      row.style.setProperty("--cap", Math.max(0, Math.round(drop) - 1) + "px");
+    });
   }
 
   /* ---------- views ---------- */
@@ -578,6 +602,7 @@
     paintCount(); paintChips();
     revealAll();
     bindTilt();
+    fitShelves();
     window.scrollTo(0, 0);
   }
 
