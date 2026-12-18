@@ -169,7 +169,7 @@ img { max-width: 100%; display: block; }
 
 /* cloth colour per category, tone shifted per book so a shelf is never one flat colour */
 .cover {
-  --h: 355; --s: 42%; --l: 33%; --dl: 0%;
+  --h: 355; --s: 42%; --l: 30%; --dl: 0%;
   background:
     linear-gradient(160deg,
       hsl(var(--h) var(--s) calc(var(--l) + var(--dl))),
@@ -185,10 +185,10 @@ img { max-width: 100%; display: block; }
 
 /* per-book variation: tone, spine, frame and title treatment */
 .cover.v0 { --dl: 0%; }
-.cover.v1 { --dl: 8%; }
-.cover.v2 { --dl: -7%; }
-.cover.v3 { --dl: 13%; }
-.cover.v4 { --dl: -11%; }
+.cover.v1 { --dl: 5%; }
+.cover.v2 { --dl: -6%; }
+.cover.v3 { --dl: 8%; }
+.cover.v4 { --dl: -9%; }
 .cover.v1 .cover-spine { width: 11px; }
 .cover.v3 .cover-spine { width: 6px; opacity: .8; }
 .cover.v1 .cover-frame { inset: 9px 9px 24px; }
