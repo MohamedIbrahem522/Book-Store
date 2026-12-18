@@ -656,7 +656,15 @@
         return '<a class="chip' + (active === c.key ? " is-on" : "") + '" href="#/books?cat=' + c.key + '">' + c[lang] + '</a>';
       }).join("");
     paintTabs();
+    syncChipsFade();
   }
+
+  function syncChipsFade() {
+    var row = document.getElementById("chipRow");
+    if (!row) return;
+    row.classList.toggle("is-scrollable", row.scrollWidth - row.clientWidth > 2);
+  }
+  window.addEventListener("resize", syncChipsFade);
 
   function paintTabs() {
     var h = location.hash.replace(/^#/, "") || "/";
