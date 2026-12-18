@@ -1259,22 +1259,54 @@ body::after {
   .topbar-tools .lang-switch span[data-lang="ar"] { font-family: var(--body); font-size: 17px; line-height: 1; }
 }
 
-/* Phone: the category row wraps instead of clipping a chip at the screen edge. */
-@media (max-width: 560px) {
-  .chips {
-    flex-wrap: wrap; overflow: visible;
-    -webkit-mask-image: none; mask-image: none;
-    gap: 7px; padding-bottom: 10px;
-  }
-  .chips .chip { font-size: 12.5px; padding: 6px 13px; }
-}
-
-/* The edge fade only shows while the row can actually scroll; a row that fits
-   keeps its last chip whole. */
+/* Phone: the category row is one sideways-scrolling line. It bleeds to the
+   screen edges but keeps the same 18px inset as the search bar, so the first
+   chip has room and the row reads as "more to the side". */
 @media (max-width: 899px) {
   .chips { -webkit-mask-image: none; mask-image: none; }
-  .chips.is-scrollable {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+@media (max-width: 560px) {
+  .chips {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    gap: 8px; padding-bottom: 10px;
+    padding-inline: 18px; margin-inline: -18px;
+    scroll-padding-inline: 18px; overscroll-behavior-x: contain;
+  }
+  .chips .chip { white-space: nowrap; }
+}
+
+/* Category chips: one tidy row of controls that matches the search pill's
+   radius and the header's button language. Equal height, no clipped text. */
+.chips { gap: 8px; scrollbar-width: none; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 38px; padding: 0 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; line-height: 1;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border: 1px solid var(--line);
+  transition: background .18s, color .18s, border-color .18s;
+}
+.chip:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); border-color: var(--line-2); }
+.chip.is-on {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--ink) 70%, transparent);
+}
+@media (max-width: 560px) {
+  .chips { scroll-snap-type: x proximity; }
+  .chip { height: 36px; padding: 0 15px; scroll-snap-align: start; }
+}
+
+/* While the row can scroll, fade only the side the content continues toward,
+   so the chip at that edge softens instead of being chopped mid-word. */
+@media (max-width: 560px) {
+  .chips.is-scrollable { -webkit-mask-image: none; mask-image: none; }
+  [dir="rtl"] .chips.is-scrollable {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+  }
+  [dir="ltr"] .chips.is-scrollable {
+    -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 22px);
+    mask-image: linear-gradient(270deg, transparent 0, #000 22px);
   }
 }
