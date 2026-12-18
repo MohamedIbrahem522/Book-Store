@@ -1,632 +1,416 @@
-/* Book Store demo: static front end, no backend. */
+/* Book Store — storefront app: hash router, i18n, theme, cart. No backend, demo data only. */
 (function () {
   "use strict";
 
   var T = {
     ar: {
-      dir: "rtl", langLabel: "AR",
-      util: ["الدفع عند الاستلام في القاهرة والجيزة", "التوصيل في 2–4 أيام عمل", "متجر ديمو — مفيش أوردرات ولا دفع"],
-      tagline: "كتب عربية وإنجليزية",
-      searchPlaceholder: "ابحث عن كتاب، مؤلف، أو قسم",
-      search: "بحث",
-      allCats: "كل الأقسام",
-      cart: "السلة",
-      demo: "ديمو",
-      menu: "الأقسام",
-      deals: "عروض الأسبوع",
-      seeAll: "شوف الكل",
-      shopByCat: "تسوّق بالأقسام",
-      inStock: "متوفر دلوقتي",
-      allN: function (n) { return "كل الـ" + n + " كتاب"; },
-      itemsN: function (n) { return n + " كتاب"; },
-      addToCart: "أضف للسلة",
-      outOfStock: "غير متوفر",
-      inStockN: function (n) { return "متوفر (" + n + ")"; },
-      lowStock: function (n) { return "آخر " + n + " نسخ"; },
-      currency: "جنيه",
-      inst: function (n) { return "أو 3 × " + n + " جنيه"; },
-      off: function (p) { return "-" + p + "%"; },
-      home: "الرئيسية",
-      catalogue: "الكتب",
-      allBooks: "كل الكتب",
-      catSub: function (n) { return n + " كتاب في 6 أقسام · الأسعار بالجنيه المصري"; },
-      filters: "فلتر النتائج",
-      searchLabel: "بحث",
-      searchHint: "اسم الكتاب أو المؤلف",
-      category: "القسم",
-      avail: "التوفر",
-      availOnly: "المتوفر بس",
-      sort: "ترتيب",
-      sortOpts: ["الأنسب", "السعر: من الأقل للأعلى", "السعر: من الأعلى للأقل", "أكبر خصم"],
-      results: function (n) { return n + " كتاب"; },
-      forQ: function (q) { return " لـ “" + q + "”"; },
-      empty: "مفيش كتب مطابقة للفلتر ده. جرّب تشيل البحث.",
-      author: "المؤلف",
-      pages: "عدد الصفحات",
-      category2: "القسم",
-      code: "كود الكتاب",
-      stock: "المخزون",
-      stockCount: function (n) { return n + " نسخة"; },
-      noneInStock: "مفيش مخزون",
-      description: "عن الكتاب",
-      backToCat: "رجوع للكتب",
-      addQty: "الكمية",
-      detailNote: "ديمو: مفيش أوردر ومفيش دفع. البيانات والأسعار للعرض بس.",
-      notFound: "الكتاب مش موجود",
-      notFoundBody: "الكتاب ده مش في كتالوج الديمو.",
-      cartTitle: "سلة المشتريات",
-      cartDemo: "سلة ديمو: مفيش أوردر ومفيش دفع.",
-      cartEmpty: "السلة فاضية.",
-      cartEmptyCta: "اتفرج على الكتب",
-      remove: "شيل",
-      summary: "ملخص الأوردر",
-      subtotal: "الإجمالي الفرعي",
-      delivery: "التوصيل",
-      deliveryNa: "مش متاح في الديمو",
-      total: "الإجمالي",
-      keepShopping: "كمّل تسوّق",
-      checkout: "إتمام الشراء (متوقف في الديمو)",
-      qty: "الكمية",
-      trust: [["توصيل 2–4 أيام", "القاهرة والجيزة وباقي المحافظات"], ["استرجاع 14 يوم", "الكتب المقفولة بس"], ["دفع عند الاستلام", "متاح في القاهرة والجيزة"], ["أرصدة مخزون حقيقية", "زي ما هي في الكتالوج"]],
-      footAbout: function (n) { return "متجر كتب ديمو: " + n + " كتاب عربي وإنجليزي بأسعار بالجنيه المصري، واجهة عربية وإنجليزية. ديمو بس."; },
-      footCols: ["تسوّق", "مساعدة", "تواصل"],
-      footHelp: ["عن الديمو", "كل الكتب", "سياسة الاسترجاع", "مواعيد التوصيل"],
-      footContact: ["السبت–الخميس، 10:00–20:00", "القاهرة، مصر", "واتساب (ديمو بس)"],
-      footLegal: "كلام التوصيل والاسترجاع للتوضيح بس ومش سياسة حقيقية · التقسيط تقديري",
-      credit: "تصميم وتطوير:",
-      creditName: "محمد إبراهيم",
-      themeLight: "نهاري", themeDark: "ليلي", themeAria: "تغيير شكل الموقع",
-      footDemo: "ديمو بس — مفيش حسابات، مفيش دفع، ومفيش أوردرات.",
-      added: "اتضاف للسلة"
+      skip: "تخطي إلى المحتوى", announce: "توصيل لكل المحافظات — الشحن مجاني على الطلبات فوق 500 جنيه",
+      brandSub: "متجر كتب", searchPh: "ابحث عن كتاب أو مؤلف", cart: "السلة", allCats: "كل الأقسام",
+      heroKicker: "اختيار المحرر", heroCta: "أضف إلى السلة", heroMore: "تفاصيل الكتاب",
+      bestTitle: "الأكثر مبيعاً", bestSub: "كتب يطلبها القراء هذا الشهر", bestLink: "كل الكتب",
+      dealsTitle: "عروض وخصومات", dealsSub: "خصومات على إصدارات مختارة", dealsLink: "شاهد كل العروض",
+      catTitle: "كل الكتب", catSub: "26 كتاباً في 6 أقسام", allBooks: "كل الكتب", filters: "الفلاتر",
+      inStockOnly: "المتوفر فقط", sortBy: "ترتيب", sortDefault: "الأكثر صلة", sortPriceAsc: "السعر: من الأقل",
+      sortPriceDesc: "السعر: من الأعلى", sortOff: "أعلى خصم", results: "نتيجة", noResults: "لا توجد كتب مطابقة. جرّب كلمة أخرى أو غيّر الفلتر.",
+      crumbsHome: "الرئيسية", crumbsBooks: "الكتب", add: "أضف إلى السلة", addShort: "أضف", added: "تمت الإضافة إلى السلة",
+      inStock: "متوفر في المخزون", lowStock: "باقي نسخ قليلة", outStock: "غير متوفر حالياً",
+      qty: "الكمية", details: "بيانات الكتاب", author: "المؤلف", category: "القسم", pages: "عدد الصفحات",
+      isbn: "ISBN", stock: "المخزون", copies: "نسخة", related: "كتب أخرى في نفس القسم",
+      cartTitle: "سلة الشراء", cartSub: "الأسعار بالجنيه المصري، والشحن مجاني فوق 500 جنيه",
+      cartEmpty: "سلتك فاضية.", cartEmptyCta: "تصفّح الكتب", remove: "حذف", summary: "ملخص الطلب",
+      subtotal: "المجموع", shipping: "الشحن", free: "مجاني", total: "الإجمالي", checkout: "إتمام الشراء",
+      checkoutNote: "موقع ديمو — لا تتم أي عملية شراء حقيقية.", continue: "متابعة التصفّح",
+      footAbout: "متجر كتب عربي وإنجليزي: روايات وتطوير ذات وكتب أطفال وتعليمي ودين وتاريخ، بأسعار بالجنيه المصري.",
+      creditLabel: "تصميم وتطوير:", footShop: "المتجر", footHelp: "المساعدة", footContactTitle: "تواصل",
+      footShipping: "الشحن والتوصيل", footReturns: "الاستبدال والاسترجاع", footContact: "تواصل معنا",
+      footHours: "السبت - الخميس، 10:00-18:00", catNovels: "روايات", catKids: "كتب أطفال", catStudy: "تعليمي",
+      disclaimer: "موقع ديمو للعرض فقط — الأسعار والمخزون بيانات تجريبية، ولا تتم أي عمليات شراء حقيقية.",
+      egp: "جنيه", off: "خصم", demoCheckout: "ده موقع ديمو، مفيش شراء حقيقي."
     },
     en: {
-      dir: "ltr", langLabel: "EN",
-      util: ["Cash on delivery in Cairo and Giza", "Delivery in 2–4 working days", "Demo store — nothing is ordered"],
-      tagline: "Arabic and English books",
-      searchPlaceholder: "Search a book, author or category",
-      search: "Search",
-      allCats: "All categories",
-      cart: "Cart",
-      demo: "demo",
-      menu: "Categories",
-      deals: "This week's deals",
-      seeAll: "See all",
-      shopByCat: "Shop by category",
-      inStock: "In stock now",
-      allN: function (n) { return "All " + n + " books"; },
-      itemsN: function (n) { return n + " books"; },
-      addToCart: "Add to cart",
-      outOfStock: "Out of stock",
-      inStockN: function (n) { return "In stock (" + n + ")"; },
-      lowStock: function (n) { return "Only " + n + " left"; },
-      currency: "EGP",
-      inst: function (n) { return "3 × " + n + " EGP"; },
-      off: function (p) { return "-" + p + "%"; },
-      home: "Home",
-      catalogue: "Books",
-      allBooks: "All books",
-      catSub: function (n) { return n + " books across 6 categories · prices in EGP"; },
-      filters: "Filters",
-      searchLabel: "Search",
-      searchHint: "Book title or author",
-      category: "Category",
-      avail: "Availability",
-      availOnly: "In stock only",
-      sort: "Sort",
-      sortOpts: ["Recommended", "Price: low to high", "Price: high to low", "Biggest discount"],
-      results: function (n) { return n + " books"; },
-      forQ: function (q) { return " for “" + q + "”"; },
-      empty: "No books match these filters. Try clearing the search.",
-      author: "Author",
-      pages: "Pages",
-      category2: "Category",
-      code: "Book code",
-      stock: "Stock",
-      stockCount: function (n) { return n + " copies"; },
-      noneInStock: "None in stock",
-      description: "About this book",
-      backToCat: "Back to books",
-      addQty: "Quantity",
-      detailNote: "Demo: nothing is ordered and no payment is taken. Data and prices are for display only.",
-      notFound: "Book not found",
-      notFoundBody: "That book is not in the demo catalogue.",
-      cartTitle: "Your cart",
-      cartDemo: "Demo cart: nothing is ordered and no payment is taken.",
-      cartEmpty: "Your cart is empty.",
-      cartEmptyCta: "Browse books",
-      remove: "Remove",
-      summary: "Order summary",
-      subtotal: "Subtotal",
-      delivery: "Delivery",
-      deliveryNa: "Not available in demo",
-      total: "Total",
-      keepShopping: "Keep shopping",
-      checkout: "Checkout (off in this demo)",
-      qty: "Quantity",
-      trust: [["Delivery in 2–4 days", "Cairo, Giza and nationwide"], ["14-day returns", "Unopened books only"], ["Cash on delivery", "Cairo and Giza"], ["Real stock counts", "As listed in the catalogue"]],
-      footAbout: function (n) { return "A demo bookshop: " + n + " Arabic and English books priced in EGP, with an Arabic and an English interface. Demo only."; },
-      footCols: ["Shop", "Help", "Contact"],
-      footHelp: ["About this demo", "All books", "Returns policy", "Delivery times"],
-      footContact: ["Sun–Thu, 10:00–20:00", "Cairo, Egypt", "WhatsApp (demo only)"],
-      footLegal: "Demo copy: delivery and returns lines are illustrative, not a real policy · instalments are estimates",
-      credit: "Designed and built by",
-      creditName: "Mohamed Ibrahem",
-      themeLight: "Light", themeDark: "Dark", themeAria: "Switch theme",
-      footDemo: "Demo only — no accounts, no payments, nothing is ordered.",
-      added: "Added to cart"
+      skip: "Skip to content", announce: "Delivery to all governorates — free shipping over EGP 500",
+      brandSub: "Book shop", searchPh: "Search a book or author", cart: "Cart", allCats: "All categories",
+      heroKicker: "Editor's pick", heroCta: "Add to cart", heroMore: "Book details",
+      bestTitle: "Bestsellers", bestSub: "What readers are buying this month", bestLink: "All books",
+      dealsTitle: "Deals and discounts", dealsSub: "Selected editions at a lower price", dealsLink: "See all deals",
+      catTitle: "All books", catSub: "26 books across 6 categories", allBooks: "All books", filters: "Filters",
+      inStockOnly: "In stock only", sortBy: "Sort", sortDefault: "Most relevant", sortPriceAsc: "Price: low to high",
+      sortPriceDesc: "Price: high to low", sortOff: "Biggest discount", results: "results", noResults: "No matching books. Try another word or clear the filter.",
+      crumbsHome: "Home", crumbsBooks: "Books", add: "Add to cart", addShort: "Add", added: "Added to cart",
+      inStock: "In stock", lowStock: "Only a few copies left", outStock: "Out of stock",
+      qty: "Quantity", details: "Book details", author: "Author", category: "Category", pages: "Pages",
+      isbn: "ISBN", stock: "Stock", copies: "copies", related: "More in this category",
+      cartTitle: "Your cart", cartSub: "Prices in EGP, free shipping over EGP 500",
+      cartEmpty: "Your cart is empty.", cartEmptyCta: "Browse books", remove: "Remove", summary: "Order summary",
+      subtotal: "Subtotal", shipping: "Shipping", free: "Free", total: "Total", checkout: "Checkout",
+      checkoutNote: "Demo site — no real purchase is made.", continue: "Keep browsing",
+      footAbout: "Arabic and English bookshop: novels, self-development, children's books, study, religion and history, priced in EGP.",
+      creditLabel: "Design and development:", footShop: "Shop", footHelp: "Help", footContactTitle: "Contact",
+      footShipping: "Shipping and delivery", footReturns: "Returns and exchange", footContact: "Contact us",
+      footHours: "Sat - Thu, 10:00-18:00", catNovels: "Novels", catKids: "Children", catStudy: "Study",
+      disclaimer: "Demo site for presentation only — prices and stock are sample data and no real purchase is made.",
+      egp: "EGP", off: "off", demoCheckout: "This is a demo site, there is no real checkout."
     }
   };
 
-  var state = {
-    lang: localStorage.getItem("bookstore-lang") === "en" ? "en" : "ar",
-    theme: localStorage.getItem("bookstore-theme") === "dark" ? "dark" : "light",
-    cart: JSON.parse(localStorage.getItem("bookstore-cart") || "[]"),
-    filters: { q: "", cat: "all", stock: false, sort: "featured" }
-  };
+  var LS_THEME = "bookstore-theme", LS_LANG = "bookstore-lang", LS_CART = "bookstore-cart";
+  var lang = localStorage.getItem(LS_LANG) || "ar";
+  var theme = localStorage.getItem(LS_THEME) || "light";
+  var cart = readCart();
+  var state = { q: "", cat: "", inStock: false, sort: "default" };
 
-  function t() { return T[state.lang]; }
-  function byId(id) { return BOOKS.filter(function (b) { return b.id === Number(id); })[0]; }
-  function money(n) { return n.toLocaleString("en-US"); }
-  function listPrice(b) { return b.off ? Math.round(b.price / (1 - b.off)) : null; }
-  function offPct(b) { return b.off ? Math.round(b.off * 100) : 0; }
-  function inst(b) { return Math.round(b.price / 3); }
-  function catOf(key) { return CATS.filter(function (c) { return c.key === key; })[0] || CATS[0]; }
-  function primaryTitle(b) { return state.lang === "ar" ? b.ar : b.en; }
-  function secondaryTitle(b) { return state.lang === "ar" ? b.en : b.ar; }
-  function primaryAuthor(b) { return state.lang === "ar" ? b.authorAr : b.authorEn; }
-  function secondaryAuthor(b) { return state.lang === "ar" ? b.authorEn : b.authorAr; }
+  function t(k) { return (T[lang] && T[lang][k]) || T.ar[k] || k; }
+  function catOf(key) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].key === key) return CATEGORIES[i]; return CATEGORIES[0]; }
+  function book(id) { for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].id === id) return BOOKS[i]; return null; }
+  function title(b) { return lang === "ar" ? b.titleAr : b.titleEn; }
+  function author(b) { return lang === "ar" ? b.authorAr : b.authorEn; }
+  function desc(b) { return lang === "ar" ? b.descAr : b.descEn; }
+  function money(n) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(n); }
+  function finalPrice(b) { return b.off ? Math.round(b.price * (100 - b.off) / 100) : b.price; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-  function saveCart() {
-    localStorage.setItem("bookstore-cart", JSON.stringify(state.cart));
-    paintCount();
+  function readCart() {
+    try { var c = JSON.parse(localStorage.getItem(LS_CART) || "[]"); return Array.isArray(c) ? c : []; } catch (e) { return []; }
   }
-  function cartCount() { return state.cart.reduce(function (n, l) { return n + l.qty; }, 0); }
-  function addToCart(id, qty) {
-    var line = state.cart.filter(function (l) { return l.id === id; })[0];
-    if (line) line.qty += qty || 1;
-    else state.cart.push({ id: id, qty: qty || 1 });
-    saveCart();
-    toast(t().added + ": " + primaryTitle(byId(id)));
-  }
-  function setQty(id, qty) {
-    state.cart = state.cart.map(function (l) {
-      return l.id === id ? { id: id, qty: Math.max(1, qty) } : l;
-    });
-    saveCart();
-    render();
-  }
-  function removeLine(id) {
-    state.cart = state.cart.filter(function (l) { return l.id !== id; });
-    saveCart();
-    render();
-  }
+  function saveCart() { localStorage.setItem(LS_CART, JSON.stringify(cart)); paintCount(); }
+
   function paintCount() {
-    var el = document.getElementById("cart-count");
-    if (el) {
-      var n = cartCount();
-      el.textContent = n;
-      el.hidden = n === 0;
-    }
+    var n = 0;
+    for (var i = 0; i < cart.length; i++) n += cart[i].qty;
+    document.getElementById("cartCount").textContent = n;
   }
 
-  var toastTimer = null;
-  function toast(msg) {
-    var box = document.getElementById("toast");
-    box.textContent = msg;
-    box.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { box.classList.remove("show"); }, 2600);
+  /* cover with a neutral placeholder fallback (never a fake designed cover) */
+  window.coverFail = function (img) {
+    var d = document.createElement("div");
+    d.className = "ph";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.innerHTML = '<path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="currentColor" stroke-width="1.5"/>';
+    var sp = document.createElement("span");
+    sp.textContent = img.getAttribute("data-t") || "";
+    d.appendChild(svg); d.appendChild(sp);
+    img.parentNode.replaceChild(d, img);
+  };
+
+  function coverHtml(b, boxClass) {
+    return '<div class="' + boxClass + '">' +
+      '<img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)">' +
+      (b.off ? '<span class="badge">-' + b.off + '%</span>' : '') + '</div>';
   }
 
-  /* ---------- cover art: typographic tiles, no images ---------- */
-  function cover(b, size) {
-    var c = catOf(b.cat);
-    var title = state.lang === "ar" ? b.ar : b.en;
-    var variant = "v" + (b.id % 5);
-    return '<div class="cover cover--' + c.key + " " + variant + (size === "lg" ? " cover--lg" : "") + '">' +
-      '<span class="cover-spine"></span>' +
-      '<span class="cover-frame">' +
-      '<span class="cover-rule"></span>' +
-      '<span class="cover-title">' + esc(title) + "</span>" +
-      '<span class="cover-rule cover-rule--short"></span>' +
-      '<span class="cover-author">' + esc(primaryAuthor(b)) + "</span>" +
-      "</span>" +
-      '<span class="cover-imprint">' + esc(c[state.lang]) + " · " + (state.lang === "ar" ? "ديمو" : "demo") + "</span>" +
-      "</div>";
-  }
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function priceHtml(b, cls) {
+    var p = finalPrice(b);
+    return '<span class="' + (cls || "card-price") + '">' +
+      '<span class="price">' + money(p) + ' <small>' + t("egp") + '</small></span>' +
+      (b.off ? '<span class="price-old">' + money(b.price) + '</span>' : '') + '</span>';
   }
 
-  /* ---------- price block ---------- */
-  function priceBlock(b) {
-    var T2 = t();
-    var old = listPrice(b);
-    return '<div class="price">' +
-      (old ? '<span class="price-old"><bdi dir="ltr">' + money(old) + "</bdi> " + T2.currency + "</span>" : "") +
-      '<span class="price-now">' + money(b.price) + " <small>" + T2.currency + "</small></span>" +
-      '<span class="price-inst">' + T2.inst(money(inst(b))) + "</span>" +
-      "</div>";
+  function cardHtml(b) {
+    return '<a class="card" href="#/book/' + b.id + '">' + coverHtml(b, "card-cover") +
+      '<p class="card-cat">' + esc(catOf(b.cat)[lang]) + '</p>' +
+      '<h3 class="card-title">' + esc(title(b)) + '</h3>' +
+      '<p class="card-author">' + esc(author(b)) + '</p>' +
+      '<div class="card-foot">' + priceHtml(b) +
+      '<button class="add-mini" type="button" data-add="' + b.id + '" aria-label="' + t("add") + '">' + t("addShort") + '</button></div></a>';
   }
 
-  function card(b) {
-    var T2 = t();
-    return '<article class="book-card">' +
-      '<a class="book-link" href="#/book/' + b.id + '">' + cover(b) +
-      (b.off ? '<span class="badge-off">' + T2.off(offPct(b)) + "</span>" : "") +
-      (!b.stock ? '<span class="badge-out">' + T2.outOfStock + "</span>" : "") +
-      "</a>" +
-      '<div class="book-body">' +
-      '<span class="book-cat">' + esc(catOf(b.cat)[state.lang]) + "</span>" +
-      '<h3 class="book-title"><a href="#/book/' + b.id + '">' + esc(primaryTitle(b)) + "</a></h3>" +
-      '<p class="book-author">' + esc(primaryAuthor(b)) + '<span class="book-alt">' + esc(secondaryTitle(b)) + "</span></p>" +
-      priceBlock(b) +
-      '<div class="book-actions">' +
-      (b.stock
-        ? '<button class="btn btn-accent" type="button" data-add="' + b.id + '">' + T2.addToCart + "</button>"
-        : '<span class="btn btn-off">' + T2.outOfStock + "</span>") +
-      '<span class="stock ' + (b.stock ? "in" : "out") + '">' +
-      (b.stock ? (b.stock <= 5 ? T2.lowStock(b.stock) : T2.inStockN(b.stock)) : T2.outOfStock) +
-      "</span></div></div></article>";
+  function dealHtml(b) {
+    return '<a class="deal" href="#/book/' + b.id + '">' + coverHtml(b, "deal-cover") +
+      '<div class="deal-body"><h3 class="deal-title">' + esc(title(b)) + '</h3>' +
+      '<p class="deal-author">' + esc(author(b)) + '</p>' +
+      '<div class="deal-price"><span class="price">' + money(finalPrice(b)) + ' <small>' + t("egp") + '</small></span>' +
+      '<span class="price-old">' + money(b.price) + '</span></div></div></a>';
   }
 
   /* ---------- views ---------- */
-  function viewHome() {
-    var T2 = t();
-    var deals = BOOKS.filter(function (b) { return b.off; }).sort(function (a, b) { return b.off - a.off; }).slice(0, 6);
-    var pick = BOOKS.filter(function (b) { return b.stock; }).slice(0, 12);
-    var featuredPick = BOOKS.filter(function (b) { return b.id === 23; })[0] || BOOKS[0];
-    var counts = {};
-    BOOKS.forEach(function (b) { counts[b.cat] = (counts[b.cat] || 0) + 1; });
+  function heroHtml() {
+    var b = book(24);
+    return '<section class="hero"><div class="hero-card">' +
+      '<div class="hero-cover"><img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>' +
+      '<div class="hero-body"><span class="hero-kicker">' + t("heroKicker") + '</span>' +
+      '<h1 class="hero-title">' + esc(title(b)) + '</h1>' +
+      '<p class="hero-author">' + esc(author(b)) + ' · ' + esc(catOf(b.cat)[lang]) + '</p>' +
+      '<p class="hero-desc">' + esc(desc(b)) + '</p>' +
+      '<div class="hero-meta"><span class="price">' + money(finalPrice(b)) + ' <small>' + t("egp") + '</small></span>' +
+      '<span class="price-old">' + money(b.price) + '</span>' +
+      (b.off ? '<span class="save">' + t("off") + ' ' + b.off + '%</span>' : '') + '</div>' +
+      '<div class="hero-cta"><button class="btn btn-primary" type="button" data-add="' + b.id + '">' + t("heroCta") + '</button>' +
+      '<a class="btn btn-ghost" href="#/book/' + b.id + '">' + t("heroMore") + '</a></div></div></div></section>';
+  }
 
-    return '<div class="wrap">' +
-      '<h1 class="sr-only">' + (state.lang === "ar" ? "متجر كتب عربي وإنجليزي" : "Arabic and English bookshop") + "</h1>" +
-      '<div class="promo"><span class="promo-tag">' + T2.deals + "</span><p>" +
-      (state.lang === "ar"
-        ? "خصم لحد 20% على كتب مختارة · دفع عند الاستلام في القاهرة والجيزة · متجر ديمو مش بيبيع"
-        : "Up to 20% off selected books · cash on delivery in Cairo and Giza · demo store, nothing is ordered") +
-      '</p><a href="#/books">' + T2.seeAll + "</a></div>" +
-      '<div class="home-cols">' +
-      '<aside class="side">' +
-      '<h2 class="side-title">' + T2.shopByCat + "</h2><ul class=\"side-list\">" +
-      CATS.map(function (c) {
-        return '<li><a href="#/books?cat=' + c.key + '">' + esc(c[state.lang]) + "<span>" + (counts[c.key] || 0) + "</span></a></li>";
-      }).join("") +
-      "</ul>" +
-      '<h2 class="side-title">' + (state.lang === "ar" ? "خدمة العملاء" : "Customer service") + "</h2>" +
-      '<ul class="side-notes"><li>' + (state.lang === "ar" ? "استبدال خلال 14 يوم" : "14-day exchange") + "</li>" +
-      "<li>" + (state.lang === "ar" ? "توصيل لكل المحافظات" : "Nationwide delivery") + "</li>" +
-      "<li>" + (state.lang === "ar" ? "دفع عند الاستلام" : "Cash on delivery") + "</li></ul>" +
-      "</aside>" +
-      '<div class="home-main">' +
-      '<section class="featured">' +
-      '<div class="featured-cover">' + cover(featuredPick, "lg") + "</div>" +
-      '<div class="featured-body">' +
-      '<span class="book-cat">' + (state.lang === "ar" ? "اختيار المكتبة" : "Bookseller's pick") + "</span>" +
-      "<h2>" + esc(primaryTitle(featuredPick)) + "</h2>" +
-      '<p class="featured-alt">' + esc(secondaryTitle(featuredPick)) + "</p>" +
-      '<p class="featured-author">' + esc(primaryAuthor(featuredPick)) + "</p>" +
-      '<p class="featured-desc">' + esc(state.lang === "ar" ? featuredPick.descAr : featuredPick.descEn) + "</p>" +
-      priceBlock(featuredPick) +
-      '<div class="featured-actions"><button class="btn btn-accent" type="button" data-add="' + featuredPick.id + '">' + T2.addToCart + "</button>" +
-      '<a class="btn btn-ghost" href="#/book/' + featuredPick.id + '">' + (state.lang === "ar" ? "شوف التفاصيل" : "View details") + "</a></div>" +
-      '<dl class="featured-facts">' +
-      "<div><dt>" + T2.category2 + "</dt><dd>" + esc(catOf(featuredPick.cat)[state.lang]) + "</dd></div>" +
-      "<div><dt>" + T2.pages + "</dt><dd>" + featuredPick.pages + "</dd></div>" +
-      "<div><dt>" + T2.stock + "</dt><dd>" + T2.stockCount(featuredPick.stock) + "</dd></div>" +
-      "</dl>" +
-      "</div>" +
-      "</section>" +
-      '<div class="block-head"><h2>' + T2.deals + '</h2><a href="#/books">' + T2.seeAll + "</a></div>" +
-      '<div class="deal-row">' + deals.map(function (b) {
-        return '<a class="deal" href="#/book/' + b.id + '">' + cover(b) +
-          '<div><span class="badge-off">' + T2.off(offPct(b)) + "</span>" +
-          '<p class="deal-title">' + esc(primaryTitle(b)) + "</p>" +
-          '<span class="deal-author">' + esc(primaryAuthor(b)) + "</span>" +
-          '<span class="deal-price">' + money(b.price) + " " + T2.currency + "</span>" +
-          '<span class="price-old"><bdi dir="ltr">' + money(listPrice(b)) + "</bdi> " + T2.currency + "</span>" +
-          "</div></a>";
-      }).join("") + "</div>" +
-      '<div class="block-head"><h2>' + T2.inStock + '</h2><a href="#/books">' + T2.allN(BOOKS.length) + "</a></div>" +
-      '<div class="grid grid--shelf">' + pick.map(card).join("") + "</div>" +
-      "</div></div>" +
-      '<ul class="trust">' + T2.trust.map(function (p) {
-        return "<li><strong>" + p[0] + "</strong><span>" + p[1] + "</span></li>";
-      }).join("") + "</ul></div>";
+  function homeView() {
+    var best = [7, 12, 24, 3, 9, 20, 13, 23].map(book).filter(Boolean);
+    var deals = BOOKS.filter(function (b) { return b.off >= 20; });
+    return heroHtml() +
+      '<section class="sec"><div class="sec-head"><div><h2 class="sec-title">' + t("bestTitle") + '</h2>' +
+      '<p class="sec-sub">' + t("bestSub") + '</p></div><a class="sec-link" href="#/books">' + t("bestLink") + ' ←</a></div>' +
+      '<div class="grid">' + best.map(cardHtml).join("") + '</div></section>' +
+      '<section class="sec"><div class="sec-head"><div><h2 class="sec-title">' + t("dealsTitle") + '</h2>' +
+      '<p class="sec-sub">' + t("dealsSub") + '</p></div><a class="sec-link" href="#/books?sort=off">' + t("dealsLink") + ' ←</a></div>' +
+      '<div class="deals">' + deals.map(dealHtml).join("") + '</div></section>' +
+      '<section class="sec"><div class="sec-head"><div><h2 class="sec-title">' + t("catTitle") + '</h2>' +
+      '<p class="sec-sub">' + t("catSub") + '</p></div><a class="sec-link" href="#/books">' + t("bestLink") + ' ←</a></div>' +
+      '<div class="grid">' + BOOKS.slice(0, 8).map(cardHtml).join("") + '</div></section>';
   }
 
   function filtered() {
-    var f = state.filters;
-    var q = f.q.trim().toLowerCase();
-    var list = BOOKS.filter(function (b) {
-      if (f.cat !== "all" && b.cat !== f.cat) return false;
-      if (f.stock && !b.stock) return false;
-      if (q) {
-        var hay = [b.ar, b.en, b.authorAr, b.authorEn].join(" ").toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-    if (f.sort === "price-asc") list = list.slice().sort(function (a, b) { return a.price - b.price; });
-    if (f.sort === "price-desc") list = list.slice().sort(function (a, b) { return b.price - a.price; });
-    if (f.sort === "off") list = list.slice().sort(function (a, b) { return (b.off || 0) - (a.off || 0); });
-    return list;
+    var out = BOOKS.slice();
+    if (state.cat) out = out.filter(function (b) { return b.cat === state.cat; });
+    if (state.inStock) out = out.filter(function (b) { return b.stock > 0; });
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      out = out.filter(function (b) {
+        return (b.titleAr + " " + b.titleEn + " " + b.authorAr + " " + b.authorEn + " " + b.isbn).toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    if (state.sort === "price-asc") out.sort(function (a, b) { return finalPrice(a) - finalPrice(b); });
+    else if (state.sort === "price-desc") out.sort(function (a, b) { return finalPrice(b) - finalPrice(a); });
+    else if (state.sort === "off") out.sort(function (a, b) { return b.off - a.off; });
+    return out;
   }
 
-  function viewBooks() {
-    var T2 = t();
+  function booksView() {
     var list = filtered();
     var counts = {};
     BOOKS.forEach(function (b) { counts[b.cat] = (counts[b.cat] || 0) + 1; });
-    var title = state.filters.cat === "all" ? T2.allBooks : catOf(state.filters.cat)[state.lang];
+    var filters = '<aside class="filters"><h3>' + t("filters") + '</h3><div class="filter-list">' +
+      '<button type="button" data-cat="" class="' + (state.cat ? "" : "is-on") + '"><span>' + t("allCats") + '</span><span class="n">' + BOOKS.length + '</span></button>' +
+      CATEGORIES.map(function (c) {
+        return '<button type="button" data-cat="' + c.key + '" class="' + (state.cat === c.key ? "is-on" : "") + '"><span>' + c[lang] + '</span><span class="n">' + (counts[c.key] || 0) + '</span></button>';
+      }).join("") + '</div>' +
+      '<label class="check"><input type="checkbox" id="inStock"' + (state.inStock ? " checked" : "") + '> ' + t("inStockOnly") + '</label></aside>';
 
-    var sidebar = '<div class="filter-body">' +
-      '<div class="f-block"><h3>' + T2.searchLabel + '</h3><input id="f-q" class="f-input" type="search" placeholder="' +
-      T2.searchHint + '" value="' + esc(state.filters.q) + '"></div>' +
-      '<div class="f-block"><h3>' + T2.category + '</h3><ul class="f-list"><li><button data-cat="all" class="' +
-      (state.filters.cat === "all" ? "on" : "") + '">' + T2.allBooks + "<span>" + BOOKS.length + "</span></button></li>" +
-      CATS.map(function (c) {
-        return '<li><button data-cat="' + c.key + '" class="' + (state.filters.cat === c.key ? "on" : "") + '">' +
-          esc(c[state.lang]) + "<span>" + (counts[c.key] || 0) + "</span></button></li>";
-      }).join("") + "</ul></div>" +
-      '<div class="f-block"><h3>' + T2.avail + '</h3><label class="f-check"><input id="f-stock" type="checkbox" ' +
-      (state.filters.stock ? "checked" : "") + ">" + T2.availOnly + "</label></div></div>";
-
-    return '<div class="wrap shop">' +
-      '<nav class="crumb"><a href="#/">' + T2.home + "</a><span>/</span><span>" + T2.catalogue + "</span></nav>" +
-      '<div class="shop-head"><h1>' + esc(title) + "</h1><p>" + T2.catSub(BOOKS.length) + "</p></div>" +
-      '<details class="f-mobile"><summary>' + T2.filters + "</summary>" + sidebar + "</details>" +
-      '<div class="shop-layout"><aside class="shop-side">' + sidebar + "</aside>" +
-      '<div class="shop-main"><div class="toolbar"><span class="count">' + T2.results(list.length) +
-      (state.filters.q ? T2.forQ(state.filters.q) : "") + "</span>" +
-      '<label class="sort">' + T2.sort + '<select id="f-sort">' +
-      T2.sortOpts.map(function (o, i) {
-        var v = ["featured", "price-asc", "price-desc", "off"][i];
-        return '<option value="' + v + '"' + (state.filters.sort === v ? " selected" : "") + ">" + o + "</option>";
-      }).join("") + "</select></label></div>" +
-      '<div class="grid grid--shelf">' + (list.length ? list.map(card).join("") : '<p class="empty">' + T2.empty + "</p>") + "</div>" +
-      "</div></div></div>";
+    return '<div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a> <span>/</span> <span>' + t("crumbsBooks") + '</span></div>' +
+      '<h1 class="page-title">' + (state.cat ? catOf(state.cat)[lang] : t("catTitle")) + '</h1>' +
+      '<p class="page-sub">' + list.length + ' ' + t("results") + (state.q ? ' — "' + esc(state.q) + '"' : '') + '</p>' +
+      '<div class="cat-layout">' + filters + '<div>' +
+      '<div class="toolbar"><span class="count">' + list.length + ' / ' + BOOKS.length + '</span>' +
+      '<select id="sortSel">' +
+      [["default", t("sortDefault")], ["price-asc", t("sortPriceAsc")], ["price-desc", t("sortPriceDesc")], ["off", t("sortOff")]].map(function (o) {
+        return '<option value="' + o[0] + '"' + (state.sort === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
+      }).join("") + '</select></div>' +
+      (list.length ? '<div class="grid">' + list.map(cardHtml).join("") + '</div>' : '<div class="empty">' + t("noResults") + '</div>') +
+      '</div></div>';
   }
 
-  function viewBook(id) {
-    var T2 = t();
-    var b = byId(id);
-    if (!b) {
-      return '<div class="wrap"><div class="panel"><h1>' + T2.notFound + "</h1><p>" + T2.notFoundBody +
-        '</p><a class="btn btn-accent" href="#/books">' + T2.backToCat + "</a></div></div>";
-    }
-    var c = catOf(b.cat);
-    return '<div class="wrap"><nav class="crumb"><a href="#/">' + T2.home + "</a><span>/</span>" +
-      '<a href="#/books">' + T2.catalogue + "</a><span>/</span><span>" + esc(c[state.lang]) + "</span></nav>" +
-      '<div class="detail"><div class="detail-media">' + cover(b, "lg") + "</div>" +
-      '<div class="detail-body">' +
-      '<span class="book-cat">' + esc(c[state.lang]) + "</span>" +
-      "<h1>" + esc(primaryTitle(b)) + "</h1>" +
-      '<p class="detail-alt">' + esc(secondaryTitle(b)) + "</p>" +
-      '<p class="detail-author">' + T2.author + ": " + esc(primaryAuthor(b)) + " · " + esc(secondaryAuthor(b)) + "</p>" +
-      priceBlock(b) +
-      '<p class="detail-stock">' + (b.stock ? T2.inStockN(b.stock) : T2.outOfStock) + "</p>" +
-      '<div class="detail-actions">' +
-      (b.stock
-        ? '<label class="qty">' + T2.addQty + ' <input id="qty" type="number" min="1" max="' + b.stock + '" value="1"></label>' +
-          '<button class="btn btn-accent" type="button" data-add="' + b.id + '">' + T2.addToCart + "</button>"
-        : '<span class="btn btn-off">' + T2.outOfStock + "</span>") +
-      '<a class="btn btn-ghost" href="#/books">' + T2.backToCat + "</a></div>" +
-      '<p class="note">' + T2.detailNote + "</p>" +
-      "<h2 class=\"sub\">" + T2.description + "</h2><p class=\"detail-desc\">" +
-      esc(state.lang === "ar" ? b.descAr : b.descEn) + "</p>" +
-      '<dl class="specs">' +
-      "<div><dt>" + T2.author + "</dt><dd>" + esc(primaryAuthor(b)) + "</dd></div>" +
-      "<div><dt>" + T2.category2 + "</dt><dd>" + esc(c[state.lang]) + "</dd></div>" +
-      "<div><dt>" + T2.pages + "</dt><dd>" + b.pages + "</dd></div>" +
-      "<div><dt>" + T2.stock + "</dt><dd>" + (b.stock ? T2.stockCount(b.stock) : T2.noneInStock) + "</dd></div>" +
-      "<div><dt>" + T2.code + "</dt><dd>BK-" + String(b.id).padStart(3, "0") + "</dd></div>" +
-      "</dl></div></div></div>";
+  function bookView(id) {
+    var b = book(id);
+    if (!b) return '<div class="empty">' + t("noResults") + '</div>';
+    var related = BOOKS.filter(function (x) { return x.cat === b.cat && x.id !== b.id; }).slice(0, 4);
+    var stockLine = b.stock === 0 ? '<p class="stock low">' + t("outStock") + '</p>' :
+      '<p class="stock' + (b.stock < 10 ? " low" : "") + '">' + (b.stock < 10 ? t("lowStock") : t("inStock")) + ' — ' + b.stock + ' ' + t("copies") + '</p>';
+    return '<div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a> <span>/</span> <a href="#/books">' + t("crumbsBooks") + '</a> <span>/</span> <a href="#/books?cat=' + b.cat + '">' + catOf(b.cat)[lang] + '</a></div>' +
+      '<div class="book"><div class="book-cover"><img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>' +
+      '<div class="book-info"><h1>' + esc(title(b)) + '</h1>' +
+      '<p class="byline">' + esc(author(b)) + ' · ' + esc(catOf(b.cat)[lang]) + '</p>' +
+      '<p class="desc">' + esc(desc(b)) + '</p>' +
+      '<div class="book-buy"><div class="book-price-row"><span class="price">' + money(finalPrice(b)) + ' <small>' + t("egp") + '</small></span>' +
+      (b.off ? '<span class="price-old">' + money(b.price) + '</span><span class="save">' + t("off") + ' ' + b.off + '%</span>' : '') + '</div>' +
+      stockLine +
+      '<div class="buy-row"><div class="qty"><button type="button" data-q="-1">−</button><input id="qty" type="text" value="1" inputmode="numeric" aria-label="' + t("qty") + '"><button type="button" data-q="1">+</button></div>' +
+      '<button class="btn btn-primary" type="button" data-add="' + b.id + '" data-qty-src="qty">' + t("add") + '</button></div></div>' +
+      '<table class="spec"><caption class="sr-only">' + t("details") + '</caption>' +
+      '<tr><th>' + t("author") + '</th><td>' + esc(author(b)) + '</td></tr>' +
+      '<tr><th>' + t("category") + '</th><td>' + esc(catOf(b.cat)[lang]) + '</td></tr>' +
+      '<tr><th>' + t("pages") + '</th><td>' + b.pages + '</td></tr>' +
+      '<tr><th>' + t("isbn") + '</th><td>' + esc(b.isbn) + '</td></tr>' +
+      '<tr><th>' + t("stock") + '</th><td>' + b.stock + ' ' + t("copies") + '</td></tr></table>' +
+      '</div></div>' +
+      (related.length ? '<section class="sec"><div class="sec-head"><h2 class="sec-title">' + t("related") + '</h2></div>' +
+        '<div class="grid">' + related.map(cardHtml).join("") + '</div></section>' : '');
   }
 
-  function viewCart() {
-    var T2 = t();
-    if (!state.cart.length) {
-      return '<div class="wrap"><nav class="crumb"><a href="#/">' + T2.home + "</a><span>/</span><span>" + T2.cart +
-        '</span></nav><h1 class="page-title">' + T2.cartTitle + "</h1><p class=\"note\">" + T2.cartDemo + "</p>" +
-        '<div class="panel"><p>' + T2.cartEmpty + '</p><a class="btn btn-accent" href="#/books">' + T2.cartEmptyCta + "</a></div></div>";
-    }
-    var lines = state.cart.map(function (l) {
-      var b = byId(l.id);
-      if (!b) return "";
-      return '<div class="cart-line">' + cover(b) +
-        '<div class="cart-info"><h3>' + esc(primaryTitle(b)) + "</h3><p class=\"book-author\">" + esc(primaryAuthor(b)) + "</p>" +
-        '<span class="unit">' + money(b.price) + " " + T2.currency + "</span></div>" +
-        '<div class="cart-qty"><label>' + T2.qty + ' <input type="number" min="1" value="' + l.qty + '" data-qty="' + b.id + '"></label></div>' +
-        '<div class="cart-sum">' + money(b.price * l.qty) + " " + T2.currency + "</div>" +
-        '<button class="link-danger" type="button" data-remove="' + b.id + '">' + T2.remove + "</button></div>";
+  function cartView() {
+    if (!cart.length) return '<h1 class="page-title">' + t("cartTitle") + '</h1><div class="empty"><p>' + t("cartEmpty") + '</p><a class="btn btn-primary" href="#/books">' + t("cartEmptyCta") + '</a></div>';
+    var sub = 0;
+    var lines = cart.map(function (line) {
+      var b = book(line.id); if (!b) return "";
+      var p = finalPrice(b) * line.qty; sub += p;
+      return '<div class="cart-line"><div class="thumb"><img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>' +
+        '<div><h4>' + esc(title(b)) + '</h4><p class="meta">' + esc(author(b)) + '</p>' +
+        '<div class="qty" style="margin-top:6px"><button type="button" data-cq="' + b.id + '" data-d="-1">−</button>' +
+        '<input type="text" value="' + line.qty + '" readonly aria-label="' + t("qty") + '">' +
+        '<button type="button" data-cq="' + b.id + '" data-d="1">+</button></div></div>' +
+        '<div style="text-align:end"><div class="line-price">' + money(p) + ' ' + t("egp") + '</div>' +
+        '<button class="link-x" type="button" data-del="' + b.id + '">' + t("remove") + '</button></div></div>';
     }).join("");
-
-    var subtotal = state.cart.reduce(function (sum, l) {
-      var b = byId(l.id);
-      return sum + (b ? b.price * l.qty : 0);
-    }, 0);
-
-    return '<div class="wrap"><nav class="crumb"><a href="#/">' + T2.home + "</a><span>/</span><span>" + T2.cart +
-      '</span></nav><h1 class="page-title">' + T2.cartTitle + "</h1><p class=\"note\">" + T2.cartDemo + "</p>" +
-      '<div class="cart-grid"><div class="cart-lines">' + lines + "</div>" +
-      '<aside class="summary"><h2>' + T2.summary + "</h2>" +
-      '<div class="srow"><span>' + T2.itemsN(cartCount()) + "</span><span>" + money(subtotal) + " " + T2.currency + "</span></div>" +
-      '<div class="srow"><span>' + T2.delivery + "</span><span>" + T2.deliveryNa + "</span></div>" +
-      '<div class="srow total"><span>' + T2.total + "</span><span>" + money(subtotal) + " " + T2.currency + "</span></div>" +
-      '<button class="btn btn-accent wide" type="button" disabled>' + T2.checkout + "</button>" +
-      '<a class="btn btn-ghost wide" href="#/books">' + T2.keepShopping + "</a></aside></div></div>";
+    var ship = sub >= 500 ? 0 : 50;
+    return '<div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a> <span>/</span> <span>' + t("cartTitle") + '</span></div>' +
+      '<h1 class="page-title">' + t("cartTitle") + '</h1><p class="page-sub">' + t("cartSub") + '</p>' +
+      '<div class="cart-layout"><div class="cart-list">' + lines + '</div>' +
+      '<aside class="summary"><h3>' + t("summary") + '</h3>' +
+      '<div class="sum-row"><span>' + t("subtotal") + '</span><span>' + money(sub) + ' ' + t("egp") + '</span></div>' +
+      '<div class="sum-row"><span>' + t("shipping") + '</span><span>' + (ship ? money(ship) + ' ' + t("egp") : t("free")) + '</span></div>' +
+      '<div class="sum-row total"><span>' + t("total") + '</span><span>' + money(sub + ship) + ' ' + t("egp") + '</span></div>' +
+      '<button class="btn btn-primary btn-block" type="button" id="checkoutBtn" style="margin-top:6px">' + t("checkout") + '</button>' +
+      '<p class="sec-sub" style="margin-top:10px">' + t("checkoutNote") + '</p></aside></div>';
   }
 
-  /* ---------- shell ---------- */
-  function header() {
-    var T2 = t();
-    return '<div class="util"><div class="wrap util-in">' +
-      "<span>" + T2.util[0] + "</span><span class=\"util-mid\">" + T2.util[1] + "</span>" +
-      '<span class="util-right">' + T2.util[2] + "</span>" +
-      '<div class="util-toggles">' +
-      '<div class="lang-switch"><button data-lang="ar" class="' + (state.lang === "ar" ? "on" : "") + '">AR</button>' +
-      '<button data-lang="en" class="' + (state.lang === "en" ? "on" : "") + '">EN</button></div>' +
-      '<div class="theme-switch" role="group" aria-label="' + T2.themeAria + '">' +
-      '<button data-theme="light" class="' + (state.theme === "light" ? "on" : "") + '" aria-label="' + T2.themeLight + '">☀</button>' +
-      '<button data-theme="dark" class="' + (state.theme === "dark" ? "on" : "") + '" aria-label="' + T2.themeDark + '">☾</button>' +
-      "</div></div>" +
-      "</div></div>" +
-      '<div class="hdr"><div class="wrap hdr-in">' +
-      '<a class="brand" href="#/"><span class="brand-mark">BS</span><span class="brand-word">Book Store<small>' + T2.tagline + "</small></span></a>" +
-      '<form class="search" id="search-form"><select id="search-cat" aria-label="' + T2.category + '"><option value="all">' + T2.allCats + "</option>" +
-      CATS.map(function (c) { return '<option value="' + c.key + '">' + esc(c[state.lang]) + "</option>"; }).join("") +
-      '</select><input id="search-q" type="search" placeholder="' + T2.searchPlaceholder + '"><button type="submit">' + T2.search + "</button></form>" +
-      '<div class="hdr-actions"><a class="cart-btn" href="#/cart"><span>' + T2.cart + '</span><span class="cart-note">' + T2.demo + "</span>" +
-      '<b id="cart-count" class="cart-count" hidden>0</b></a>' +
-      '<button class="menu-btn" id="menu-btn" aria-label="' + T2.menu + '"><span></span><span></span><span></span></button></div>' +
-      "</div></div>" +
-      '<nav class="catbar" id="catbar"><div class="wrap catbar-in">' +
-      CATS.map(function (c) { return '<a href="#/books?cat=' + c.key + '">' + esc(c[state.lang]) + "</a>"; }).join("") +
-      '<a class="all" href="#/books">' + T2.allBooks + "</a></div></nav>";
-  }
-
-  function footer() {
-    var T2 = t();
-    var year = new Date().getFullYear();
-    return '<footer class="foot"><div class="wrap foot-grid"><div>' +
-      '<span class="f-brand">Book Store</span><p>' + T2.footAbout(BOOKS.length) + '</p><p class="f-demo">' + T2.footDemo + "</p></div>" +
-      "<div><h4>" + T2.footCols[0] + "</h4><ul>" + CATS.slice(0, 5).map(function (c) {
-        return '<li><a href="#/books?cat=' + c.key + '">' + esc(c[state.lang]) + "</a></li>";
-      }).join("") + "</ul></div>" +
-      "<div><h4>" + T2.footCols[1] + "</h4><ul><li><a href=\"#/books\">" + T2.footHelp[1] + "</a></li>" +
-      "<li><span>" + T2.footHelp[2] + "</span></li><li><span>" + T2.footHelp[3] + "</span></li></ul></div>" +
-      "<div><h4>" + T2.footCols[2] + "</h4><ul>" + T2.footContact.map(function (l) {
-        return "<li><span>" + l + "</span></li>";
-      }).join("") + "</ul></div></div>" +
-      '<div class="wrap foot-base"><span>© ' + year + " " + (state.lang === "ar" ? "متجر Book Store ديمو" : "Book Store demo") + "</span>" +
-      '<span class="credit-line">' + T2.credit + ' <a href="https://my-portfolio-gamma-five-35.vercel.app/" target="_blank" rel="noopener noreferrer">' +
-      T2.creditName + "</a></span><span>" + T2.footLegal + "</span></div></footer>";
-  }
-
-  /* ---------- router ---------- */
-  function parseHash() {
-    var h = location.hash.replace(/^#\/?/, "");
-    var parts = h.split("?");
-    var path = parts[0];
-    var query = {};
-    (parts[1] || "").split("&").forEach(function (kv) {
-      if (!kv) return;
-      var p = kv.split("=");
-      query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || "");
-    });
-    return { path: path, query: query };
-  }
-
+  /* ---------- render ---------- */
   function render() {
-    var T2 = t();
-    document.documentElement.lang = state.lang;
-    document.documentElement.dir = T2.dir;
-    document.documentElement.setAttribute("data-theme", state.theme);
-    document.getElementById("app-header").innerHTML = header();
-    var r = parseHash();
-    var main = document.getElementById("app-main");
-    if (!r.path) main.innerHTML = viewHome();
-    else if (r.path === "books") {
-      if (r.query.cat) state.filters.cat = r.query.cat;
-      main.innerHTML = viewBooks();
-    } else if (r.path.indexOf("book/") === 0) main.innerHTML = viewBook(r.path.split("/")[1]);
-    else if (r.path === "cart") main.innerHTML = viewCart();
-    else main.innerHTML = viewHome();
-    document.getElementById("app-footer").innerHTML = footer();
-    paintCount();
-    bind();
+    var h = location.hash.replace(/^#/, "") || "/";
+    var path = h.split("?")[0], qs = h.split("?")[1] || "";
+    var app = document.getElementById("app");
+
+    if (path.indexOf("/books") === 0) {
+      state.q = ""; state.cat = ""; state.inStock = false; state.sort = "default";
+      qs.split("&").forEach(function (p) {
+        var kv = p.split("=");
+        if (kv[0] === "cat") state.cat = decodeURIComponent(kv[1] || "");
+        if (kv[0] === "q") state.q = decodeURIComponent(kv[1] || "");
+        if (kv[0] === "sort") state.sort = decodeURIComponent(kv[1] || "default");
+      });
+      app.innerHTML = booksView(); bindCatalogue();
+    } else if (path.indexOf("/book/") === 0) {
+      app.innerHTML = bookView(parseInt(path.split("/")[2], 10)); bindBook();
+    } else if (path.indexOf("/cart") === 0) {
+      app.innerHTML = cartView(); bindCart();
+    } else {
+      app.innerHTML = homeView();
+    }
+    paintCount(); paintChips();
+    window.scrollTo(0, 0);
   }
 
-  function bind() {
-    var r = parseHash();
+  function paintChips() {
+    var row = document.getElementById("chipRow");
+    var h = location.hash.replace(/^#/, "");
+    var active = "";
+    var m = h.match(/cat=([a-z]+)/);
+    if (m) active = m[1];
+    row.innerHTML = '<a class="chip' + (active ? "" : " is-on") + '" href="#/books">' + t("allCats") + '</a>' +
+      CATEGORIES.map(function (c) {
+        return '<a class="chip' + (active === c.key ? " is-on" : "") + '" href="#/books?cat=' + c.key + '">' + c[lang] + '</a>';
+      }).join("");
+  }
 
-    document.querySelectorAll("[data-lang]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.lang = b.getAttribute("data-lang");
-        localStorage.setItem("bookstore-lang", state.lang);
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-theme]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.theme = b.getAttribute("data-theme");
-        localStorage.setItem("bookstore-theme", state.theme);
-        render();
-      });
-    });
-
-    var mb = document.getElementById("menu-btn");
-    if (mb) mb.addEventListener("click", function () {
-      document.getElementById("catbar").classList.toggle("open");
-    });
-
-    var sf = document.getElementById("search-form");
-    if (sf) sf.addEventListener("submit", function (e) {
-      e.preventDefault();
-      state.filters.q = document.getElementById("search-q").value;
-      var c = document.getElementById("search-cat").value;
-      state.filters.cat = c;
-      location.hash = "#/books";
-      if (r.path === "books") render();
-    });
-
-    document.querySelectorAll("[data-add]").forEach(function (btn) {
+  function bindCatalogue() {
+    var app = document.getElementById("app");
+    app.querySelectorAll("[data-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var q = document.getElementById("qty");
-        addToCart(Number(btn.getAttribute("data-add")), q ? Math.max(1, Number(q.value) || 1) : 1);
-        if (parseHash().path === "cart") render();
-      });
-    });
-
-    document.querySelectorAll("[data-remove]").forEach(function (btn) {
-      btn.addEventListener("click", function () { removeLine(Number(btn.getAttribute("data-remove"))); });
-    });
-
-    document.querySelectorAll("[data-qty]").forEach(function (inp) {
-      inp.addEventListener("change", function () {
-        setQty(Number(inp.getAttribute("data-qty")), Number(inp.value) || 1);
-      });
-    });
-
-    var fq = document.getElementById("f-q");
-    if (fq) fq.addEventListener("input", function () {
-      state.filters.q = fq.value;
-      var main = document.getElementById("app-main");
-      main.innerHTML = viewBooks();
-      bind();
-      var again = document.getElementById("f-q");
-      if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
-    });
-
-    document.querySelectorAll("[data-cat]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.filters.cat = btn.getAttribute("data-cat");
+        var c = btn.getAttribute("data-cat");
+        location.hash = c ? "#/books?cat=" + c : "#/books";
         render();
       });
     });
+    var chk = document.getElementById("inStock");
+    if (chk) chk.addEventListener("change", function () { state.inStock = chk.checked; app.innerHTML = booksView(); bindCatalogue(); });
+    var sel = document.getElementById("sortSel");
+    if (sel) sel.addEventListener("change", function () { state.sort = sel.value; app.innerHTML = booksView(); bindCatalogue(); });
+  }
 
-    var fs = document.getElementById("f-stock");
-    if (fs) fs.addEventListener("change", function () {
-      state.filters.stock = fs.checked;
-      render();
-    });
-
-    var so = document.getElementById("f-sort");
-    if (so) so.addEventListener("change", function () {
-      state.filters.sort = so.value;
-      render();
+  function bindBook() {
+    var app = document.getElementById("app");
+    app.querySelectorAll("[data-q]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var inp = document.getElementById("qty");
+        var v = parseInt(inp.value, 10) || 1;
+        v += parseInt(btn.getAttribute("data-q"), 10);
+        if (v < 1) v = 1;
+        if (v > 20) v = 20;
+        inp.value = v;
+      });
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    if (location.hash.indexOf("cat=") === -1) state.filters.cat = "all";
-    render();
+  function bindCart() {
+    var app = document.getElementById("app");
+    app.querySelectorAll("[data-cq]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = parseInt(btn.getAttribute("data-cq"), 10);
+        var d = parseInt(btn.getAttribute("data-d"), 10);
+        for (var i = 0; i < cart.length; i++) if (cart[i].id === id) {
+          cart[i].qty += d;
+          if (cart[i].qty < 1) cart.splice(i, 1);
+          break;
+        }
+        saveCart(); app.innerHTML = cartView(); bindCart();
+      });
+    });
+    app.querySelectorAll("[data-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = parseInt(btn.getAttribute("data-del"), 10);
+        cart = cart.filter(function (l) { return l.id !== id; });
+        saveCart(); app.innerHTML = cartView(); bindCart();
+      });
+    });
+    var co = document.getElementById("checkoutBtn");
+    if (co) co.addEventListener("click", function () { toast(t("demoCheckout")); });
+  }
+
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 2200);
+  }
+
+  function addToCart(id, qty) {
+    var found = null;
+    for (var i = 0; i < cart.length; i++) if (cart[i].id === id) found = cart[i];
+    if (found) found.qty += qty; else cart.push({ id: id, qty: qty });
+    saveCart();
+    toast(t("added"));
+  }
+
+  /* global click: add-to-cart buttons */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-add]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    var id = parseInt(btn.getAttribute("data-add"), 10);
+    var qty = 1;
+    var src = btn.getAttribute("data-qty-src");
+    if (src) {
+      var inp = document.getElementById(src);
+      qty = Math.max(1, parseInt(inp && inp.value, 10) || 1);
+    }
+    addToCart(id, qty);
   });
-  window.addEventListener("hashchange", function () {
-    var r = parseHash();
-    if (r.path === "books" && r.query.cat) state.filters.cat = r.query.cat;
-    render();
+
+  /* header controls */
+  function applyChrome() {
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    document.querySelectorAll(".lang-switch span").forEach(function (sp) {
+      sp.classList.toggle("is-on", sp.getAttribute("data-lang") === lang);
+    });
+    document.title = lang === "ar" ? "Book Store — متجر كتب عربي وإنجليزي" : "Book Store — Arabic and English bookshop";
+  }
+
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    theme = theme === "dark" ? "light" : "dark";
+    localStorage.setItem(LS_THEME, theme);
+    document.documentElement.setAttribute("data-theme", theme);
   });
+
+  document.getElementById("langSwitch").addEventListener("click", function () {
+    lang = lang === "ar" ? "en" : "ar";
+    localStorage.setItem(LS_LANG, lang);
+    applyChrome(); render();
+  });
+
+  var sel = document.getElementById("searchCat");
+  sel.innerHTML = '<option value="">' + t("allCats") + '</option>' +
+    CATEGORIES.map(function (c) { return '<option value="' + c.key + '">' + c[lang] + '</option>'; }).join("");
+
+  document.getElementById("searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = document.getElementById("searchInput").value.trim();
+    var c = sel.value;
+    var parts = [];
+    if (q) parts.push("q=" + encodeURIComponent(q));
+    if (c) parts.push("cat=" + c);
+    location.hash = "#/books" + (parts.length ? "?" + parts.join("&") : "");
+  });
+
+  window.addEventListener("hashchange", render);
+
+  applyChrome();
+  render();
 })();
