@@ -2,56 +2,50 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book Store — متجر كتب عربي وإنجليزي</title>
 <meta name="description" content="متجر كتب ديمو: روايات عربية، تطوير ذات، كتب أطفال، تعليمي، دين وتاريخ بأسعار بالجنيه المصري.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://book-store-7gck.vercel.app/">
 <meta property="og:title" content="Book Store — متجر كتب عربي وإنجليزي">
 <meta property="og:description" content="روايات عربية، تطوير ذات، كتب أطفال، تعليمي، دين وتاريخ. أسعار بالجنيه المصري وتوصيل لكل المحافظات.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8102e'/%3E%3Cpath d='M9 7h6a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H9z' fill='%23fff'/%3E%3Cpath d='M23 7h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h5z' fill='%23f4c9cf'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e2542c'/%3E%3Cpath d='M9.5 8.5h5.6a2.6 2.6 0 0 1 2.6 2.6v13.4a2.6 2.6 0 0 0-2.6-2.6H9.5z' fill='%23fff'/%3E%3Cpath d='M22.5 8.5h-4.2a2.6 2.6 0 0 0-2.6 2.6v13.4a2.6 2.6 0 0 1 2.6-2.6h4.2z' fill='%23ffd9cc'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/store.css">
 </head>
 <body>
 
 <a class="skip" href="#app" data-i18n="skip">تخطي إلى المحتوى</a>
 
-<header class="site-head">
-  <div class="topbar">
-    <div class="shell topbar-in">
-      <span data-i18n="issue">العدد ٠١ — القاهرة</span>
-      <span class="topbar-tools">
-        <button class="lang-switch" id="langSwitch" type="button" aria-label="تبديل اللغة"><span data-lang="ar">AR</span><span data-lang="en">EN</span></button>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
-          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-        </button>
-        <a class="cartlink" href="#/cart"><span data-i18n="cart">السلة</span> <span class="cart-count" id="cartCount">0</span></a>
-      </span>
-    </div>
-  </div>
+<header class="topbar" id="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="#/" aria-label="Book Store">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h6a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H4z" fill="currentColor"/><path d="M20 5.5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z" fill="currentColor" opacity=".45"/></svg></span>
+      <span class="brand-name">Book<span>Store</span></span>
+    </a>
 
-  <div class="masthead">
-    <div class="shell masthead-in">
-      <a class="logo" href="#/" aria-label="Book Store">Book<span>Store</span>
-        <small class="logo-sub" data-i18n="brandSub">متجر كتب عربي وإنجليزي</small>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="ابحث عن كتاب أو مؤلف" aria-label="بحث">
+      <select id="searchCat" aria-label="القسم"></select>
+    </form>
+
+    <div class="topbar-tools">
+      <button class="icon-btn lang-switch" id="langSwitch" type="button" aria-label="تبديل اللغة"><span data-lang="ar">ع</span><span data-lang="en">EN</span></button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="cart-pill" href="#/cart" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2.2l2.3 10.4h9.3L20 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
       </a>
-      <nav class="navline" id="chipRow" aria-label="الأقسام"></nav>
     </div>
   </div>
-
-  <div class="searchrow">
-    <div class="shell searchrow-in">
-      <form class="search" id="searchForm" role="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
-        <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="ابحث عن كتاب أو مؤلف" aria-label="بحث">
-        <select id="searchCat" aria-label="القسم"></select>
-      </form>
-    </div>
-  </div>
+  <div class="shell chips" id="chipRow"></div>
 </header>
 
 <main id="app"></main>
@@ -59,41 +53,55 @@
 <footer class="foot">
   <div class="shell foot-in">
     <div class="foot-brand">
-      <strong>Book Store</strong>
+      <span class="brand-name">Book<span>Store</span></span>
       <p data-i18n="footAbout">متجر كتب عربي وإنجليزي: روايات وتطوير ذات وكتب أطفال وتعليمي ودين وتاريخ، بأسعار بالجنيه المصري.</p>
-      <p class="foot-credit"><span data-i18n="creditLabel">تصميم وتطوير:</span> <a href="https://my-portfolio-gamma-five-35.vercel.app/" target="_blank" rel="noopener">محمد إبراهيم</a></p>
+      <a class="foot-credit" href="https://my-portfolio-gamma-five-35.vercel.app/" target="_blank" rel="noopener"><span data-i18n="creditLabel">تصميم وتطوير:</span> محمد إبراهيم</a>
     </div>
     <div>
-      <h3 data-i18n="footShop">المتجر</h3>
-      <ul>
-        <li><a href="#/books" data-i18n="allBooks">كل الكتب</a></li>
-        <li><a href="#/books?cat=novels" data-i18n="catNovels">روايات</a></li>
-        <li><a href="#/books?cat=kids" data-i18n="catKids">كتب أطفال</a></li>
-        <li><a href="#/books?cat=study" data-i18n="catStudy">تعليمي</a></li>
-      </ul>
+      <h4 data-i18n="footShop">المتجر</h4>
+      <a href="#/books" data-i18n="allBooks">كل الكتب</a>
+      <a href="#/books?cat=novels" data-i18n="catNovels">روايات</a>
+      <a href="#/books?cat=kids" data-i18n="catKids">كتب أطفال</a>
+      <a href="#/books?cat=study" data-i18n="catStudy">تعليمي</a>
     </div>
     <div>
-      <h3 data-i18n="footHelp">المساعدة</h3>
-      <ul>
-        <li><a href="#/books" data-i18n="footShipping">الشحن والتوصيل</a></li>
-        <li><a href="#/books" data-i18n="footReturns">الاستبدال والاسترجاع</a></li>
-        <li><a href="#/books" data-i18n="footContact">تواصل معنا</a></li>
-      </ul>
+      <h4 data-i18n="footHelp">المساعدة</h4>
+      <a href="#" data-i18n="footShipping">الشحن والتوصيل</a>
+      <a href="#" data-i18n="footReturns">الاستبدال والاسترجاع</a>
+      <a href="#" data-i18n="footContact">تواصل معنا</a>
     </div>
     <div>
-      <h3 data-i18n="footContactTitle">تواصل</h3>
-      <ul>
-        <li>support@bookstore.example</li>
-        <li>010 0000 0000</li>
-        <li data-i18n="footHours">السبت - الخميس، 10:00-18:00</li>
-      </ul>
+      <h4 data-i18n="footContactTitle">تواصل</h4>
+      <a href="mailto:support@bookstore.example">support@bookstore.example</a>
+      <a href="tel:0000000010" dir="ltr">0000 0000 010</a>
+      <p class="foot-hours" data-i18n="footHours">السبت - الخميس، 10:00-18:00</p>
     </div>
   </div>
-  <div class="shell foot-bottom">
-    <p data-i18n="disclaimer">موقع ديمو للعرض فقط — الأسعار والمخزون بيانات تجريبية، ولا تتم أي عمليات شراء حقيقية.</p>
-    <p>© 2026 Book Store</p>
+  <div class="shell foot-base">
+    <span>Book Store 2026 ©</span>
+    <span data-i18n="disclaimer">موقع ديمو للعرض فقط — الأسعار والمخزون بيانات تجريبية، ولا تتم أي عمليات شراء حقيقية.</span>
   </div>
 </footer>
+
+<nav class="tabbar" id="tabbar" aria-label="تنقل سريع">
+  <a href="#/" data-tab="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>
+    <span data-i18n="tabHome">الرئيسية</span>
+  </a>
+  <a href="#/books" data-tab="books">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H4zM20 5.5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z"/></svg>
+    <span data-i18n="tabBooks">الكتب</span>
+  </a>
+  <button type="button" data-tab="search" id="tabSearch">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>
+    <span data-i18n="tabSearch">البحث</span>
+  </button>
+  <a href="#/cart" data-tab="cart">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2.2l2.3 10.4h9.3L20 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg>
+    <span data-i18n="tabCart">السلة</span>
+    <b class="tab-badge" id="tabCount">0</b>
+  </a>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
