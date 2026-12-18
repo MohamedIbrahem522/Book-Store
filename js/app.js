@@ -267,6 +267,25 @@
       (subTxt ? '<p>' + esc(subTxt) + '</p>' : '') +
       '</div>' + (href ? '<a class="sec-link" href="' + href + '">' + esc(linkTxt) + '</a>' : '') + '</div>';
   }
+  /* the cover wall: covers grouped in rows, each row standing on one board */
+  function wallCols() {
+    var w = window.innerWidth;
+    return w >= 1100 ? 7 : w >= 900 ? 5 : 3;
+  }
+  function wallList() {
+    var feat = book(25) || BOOKS[0];
+    return BOOKS.filter(function (b) { return b.id !== feat.id; }).slice(0, 14);
+  }
+  function wallHtml(list) {
+    var n = wallCols(), out = "";
+    for (var i = 0; i < list.length; i += n) {
+      out += '<div class="wrow">' + list.slice(i, i + n).map(function (b) {
+        return '<a href="#/book/' + b.id + '">' + coverImg(b) + '</a>';
+      }).join("") + '</div>';
+    }
+    return out;
+  }
+
   function railHtml(list) {
     return '<div class="shelfrow"><div class="rail">' + list.map(tile).join("") + '</div></div>';
   }
@@ -286,6 +305,15 @@
   var fitTimer;
   function scheduleFit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitShelves, 140); }
   window.addEventListener("resize", scheduleFit);
+  /* the wall regroups when the row length changes, so one board still runs under a whole row */
+  var lastWallCols = wallCols();
+  window.addEventListener("resize", function () {
+    var n = wallCols();
+    if (n === lastWallCols) return;
+    lastWallCols = n;
+    var box = document.querySelector(".wall-in");
+    if (box) box.innerHTML = wallHtml(wallList());
+  });
   window.addEventListener("load", scheduleFit);
   /* covers are lazy, so re-stand the books whenever one arrives */
   document.addEventListener("load", function (e) {
@@ -295,7 +323,7 @@
   /* ---------- views ---------- */
   function homeView() {
     var feat = book(25) || BOOKS[0];
-    var wall = BOOKS.filter(function (b) { return b.id !== feat.id; }).slice(0, 14);
+    var wall = wallList();
     var novels = BOOKS.filter(function (b) { return b.cat === "novels"; });
     var self = BOOKS.filter(function (b) { return b.cat === "self"; });
     var kids = BOOKS.filter(function (b) { return b.cat === "kids"; });
@@ -317,7 +345,7 @@
       '</div></div></section>' +
 
       '<section class="wall rv"><div class="wall-in">' +
-        wall.map(function (b) { return '<a href="#/book/' + b.id + '">' + coverImg(b) + '</a>'; }).join("") +
+        wallHtml(wall) +
       '</div></section>' +
 
       '<section class="sec" data-accent="2"><div class="shell">' +
