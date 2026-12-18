@@ -147,8 +147,7 @@
         '<a class="index-cover" href="#/book/' + b.id + '"><img src="' + b.cover + '" alt="' + esc(title(b)) +
           '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></a>' +
         '<div><a class="index-title" href="#/book/' + b.id + '">' + esc(title(b)) + '</a>' +
-        '<p class="index-author">' + esc(author(b)) + '</p></div>' +
-        '<span class="index-cat">' + esc(catOf(b.cat)[lang]) + '</span>' +
+        '<p class="index-author">' + esc(author(b)) + '<span class="index-cat">' + esc(catOf(b.cat)[lang]) + '</span></p></div>' +
         '<span class="index-price">' + priceHtml(b) + '</span>' +
         '<button class="index-add" type="button" data-add="' + b.id + '" aria-label="' + t("add") + '">+ ' + t("addShort") + '</button>' +
         '</div>';
