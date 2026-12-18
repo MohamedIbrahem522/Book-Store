@@ -1176,3 +1176,42 @@ body::after {
 @media (min-width: 900px) {
   .shopbar .search { max-width: none; }
 }
+
+/* =========================================================================
+   The featured book stands on the same board as the covers below: one board
+   across the content box, the book's foot resting on it with the same
+   contact shadow the covers below cast. The narrow plank it used to carry
+   is gone.
+   ========================================================================= */
+.feature-in { grid-template-rows: auto auto; row-gap: 0; }
+.hero-board {
+  grid-column: 1 / -1;
+  margin-inline: -10px;
+  height: 20px;
+  border-radius: 1px 1px 3px 3px;
+  background-size: 100% 100%;
+  background-image: var(--wood-tex), var(--wood-grain), var(--plank-wood);
+  box-shadow: var(--plank-shadow);
+  pointer-events: none;
+}
+.feature-fig { align-self: end; margin-bottom: 0; }
+.feature-fig a::after { content: none; display: none; }
+.feature-fig a::before {
+  top: calc(100% - 3px); inset-inline: 3%; height: 15px;
+  background-image:
+    radial-gradient(60% 100% at 50% 0%, rgba(18, 8, 1, .78), rgba(18, 8, 1, .32) 56%, rgba(18, 8, 1, 0) 86%),
+    linear-gradient(180deg, rgba(18, 8, 1, .5) 0, rgba(18, 8, 1, 0) 100%);
+}
+[data-theme="dark"] .feature-fig a::before {
+  background-image:
+    radial-gradient(60% 100% at 50% 0%, rgba(0, 0, 0, .88), rgba(0, 0, 0, .4) 56%, rgba(0, 0, 0, 0) 86%),
+    linear-gradient(180deg, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, 0) 100%);
+}
+@media (max-width: 899px) {
+  /* one column: the board follows the book directly, then the text */
+  .feature-in { row-gap: 0; }
+  .hero-board { order: -1; margin-inline: -6px; height: 15px; }
+  .feature-fig { margin: 18px 0 0; }
+  .feature-txt { margin-block-start: 18px; }
+  .feature-fig a::before { top: calc(100% - 2px); height: 12px; }
+}
