@@ -34,7 +34,7 @@ var BOOKS = [
     price: 190, off: 12, stock: 18, pages: 288,
     descAr: "زقاق صغير في الحسين، وأحلام سكانه الصغيرة التي تحطمها الحرب والفقر.",
     descEn: "A small alley in Husayn, and the small dreams its people lose to war and poverty." },
-  { id: 6, cat: "novels", isbn: "9780385269339", cover: "https://covers.openlibrary.org/b/id/14816596-L.jpg",
+  { id: 6, cat: "novels", isbn: "9780385269339", cover: "https://books.google.com/books/content?id=Vfn-EAAAQBAJ&printsec=frontcover&img=1&zoom=6",
     titleAr: "اللص والكلاب", titleEn: "The Thief and the Dogs", authorAr: "نجيب محفوظ", authorEn: "Naguib Mahfouz",
     price: 175, off: 0, stock: 21, pages: 158,
     descAr: "سعيد مهران يخرج من السجن فيجد أن المدينة كلها خانته، في رواية مكثفة عن الظلم والانتقام.",
