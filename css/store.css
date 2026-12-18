@@ -109,7 +109,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .brand-name span { color: var(--a1); }
 
 .search {
-  flex: 1 1 auto; display: flex; align-items: center; gap: 10px;
+  flex: 1 1 auto; max-width: 430px; display: flex; align-items: center; gap: 10px;
   min-width: 0; height: 44px; padding-inline: 14px;
   background: var(--paper-2); border: 1px solid var(--line-2); border-radius: 999px;
   transition: border-color .2s, box-shadow .2s, background .2s;
@@ -127,7 +127,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   font: inherit; font-size: 12.5px; padding-inline: 10px;
 }
 
-.topbar-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.topbar-tools { display: flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto; }
 .icon-btn {
   width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
   color: var(--ink-soft); transition: background .18s, color .18s;
@@ -452,13 +452,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   .search select { display: none; }
   .chips { padding-bottom: 10px; margin-inline: 0; padding-inline: 0; }
 
-  .feature { padding-block: 18px 4px; }
-  .feature-in { grid-template-columns: 1fr; gap: 26px; }
-  .feature-fig { order: -1; max-width: 56%; justify-self: start; }
-  .feature-txt h1 { font-size: clamp(28px, 8.6vw, 40px); line-height: 1.16; margin-top: 10px; }
-  .feature-lede { font-size: 14px; line-height: 1.8; margin-bottom: 18px; }
-  .feature-actions { gap: 10px; }
-  .feature-actions .btn { flex: 1 1 auto; height: 50px; }
+  .feature { padding-block: 10px 2px; }
+  .feature::before { width: 320px; height: 320px; inset: -90px -22% auto auto; }
+  .feature-in { grid-template-columns: 1fr; gap: 14px; }
+  .feature-fig { order: -1; max-width: 45%; justify-self: start; margin-bottom: 2px; }
+  .feature-txt h1 { font-size: clamp(24px, 7.4vw, 32px); line-height: 1.18; margin: 6px 0 2px; }
+  .feature-author { font-size: 13px; margin-bottom: 8px; }
+  .feature-lede {
+    font-size: 13.5px; line-height: 1.72; margin-bottom: 14px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .feature-actions { gap: 8px; margin-bottom: 10px; }
+  .feature-actions .btn { flex: 1 1 auto; height: 46px; padding-inline: 14px; font-size: 14px; }
 
   .wall { padding-block: 24px 0; }
   .wall-in { grid-template-columns: repeat(3, 1fr); gap: 10px; }
