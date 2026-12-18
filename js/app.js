@@ -79,11 +79,17 @@
 
   Object.assign(T.ar, {
     sample: "اقرأ مقتطف", shelfKicker: "رفّ مختار",
-    tabHome: "الرئيسية", tabBooks: "الكتب", tabSearch: "البحث", tabCart: "السلة"
+    tabHome: "الرئيسية", tabBooks: "الكتب", tabSearch: "البحث", tabCart: "السلة",
+    readerNote: "نبذة الكتاب — المقتطف الكامل غير متاح في هذه النسخة التجريبية.",
+    readerSource: "النص الأصلي من", readerArabicOnly: "المقتطف بالعربية الأصلية.",
+    pageOf: "صفحة", ofWord: "من", prev: "السابق", next: "التالي", close: "إغلاق"
   });
   Object.assign(T.en, {
     sample: "Read a sample", shelfKicker: "A shelf for you",
-    tabHome: "Home", tabBooks: "Books", tabSearch: "Search", tabCart: "Cart"
+    tabHome: "Home", tabBooks: "Books", tabSearch: "Search", tabCart: "Cart",
+    readerNote: "Publisher note — the full excerpt is not included in this demo.",
+    readerSource: "Original text from", readerArabicOnly: "The excerpt is in the original Arabic.",
+    pageOf: "Page", ofWord: "of", prev: "Previous", next: "Next", close: "Close"
   });
 
 
@@ -135,6 +141,25 @@
         '<div><h4 data-i18n="footHelp">المساعدة</h4><a href="#" data-i18n="footShipping">الشحن والتوصيل</a><a href="#" data-i18n="footReturns">الاستبدال والاسترجاع</a><a href="#" data-i18n="footContact">تواصل معنا</a></div>' +
         '<div><h4 data-i18n="footContactTitle">تواصل</h4><a href="mailto:support@bookstore.example">support@bookstore.example</a><a href="tel:0000000010" dir="ltr">0000 0000 010</a><p class="foot-hours" data-i18n="footHours">السبت - الخميس، 10:00-18:00</p></div></div>' +
         '<div class="shell foot-base"><span>Book Store 2026 ©</span><span data-i18n="disclaimer">موقع ديمو للعرض فقط — الأسعار والمخزون بيانات تجريبية، ولا تتم أي عمليات شراء حقيقية.</span></div>';
+    }
+    if (!document.getElementById("reader")) {
+      var rd = document.createElement("div");
+      rd.className = "reader"; rd.id = "reader"; rd.hidden = true;
+      rd.innerHTML =
+        '<div class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">' +
+          '<header class="reader-head"><div><h2 id="readerTitle"></h2><p id="readerAuthor"></p></div>' +
+            '<button class="reader-close" type="button" id="readerClose" aria-label="إغلاق">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
+          '<div class="reader-body"><p class="reader-page" id="readerPage"></p></div>' +
+          '<footer class="reader-foot">' +
+            '<button class="reader-nav" type="button" id="readerPrev"></button>' +
+            '<span class="reader-count" id="readerCount"></span>' +
+            '<button class="reader-nav" type="button" id="readerNext"></button>' +
+          '</footer>' +
+          '<div class="reader-bar"><i id="readerBar"></i></div>' +
+          '<p class="reader-src" id="readerSrc"></p>' +
+        '</div>';
+      document.body.appendChild(rd);
     }
     if (!document.getElementById("toast")) {
       var t2 = document.createElement("div");
@@ -234,7 +259,7 @@
 
   /* ---------- views ---------- */
   function homeView() {
-    var feat = book(24) || BOOKS[0];
+    var feat = book(25) || BOOKS[0];
     var wall = BOOKS.filter(function (b) { return b.id !== feat.id; }).slice(0, 14);
     var novels = BOOKS.filter(function (b) { return b.cat === "novels"; });
     var self = BOOKS.filter(function (b) { return b.cat === "self"; });
@@ -245,12 +270,13 @@
     return '<section class="feature" data-accent="1"><div class="shell feature-in">' +
       '<figure class="feature-fig"><a href="#/book/' + feat.id + '">' + coverImg(feat, "cover-lg") + '</a></figure>' +
       '<div class="feature-txt">' +
+        '<span class="feature-bigtype" aria-hidden="true">' + esc(feat.titleAr.split(":")[1] || feat.titleAr) + '</span>' +
         '<span class="kicker"><i></i>' + esc(t("heroKicker")) + '</span>' +
         '<h1>' + esc(title(feat)) + '</h1>' +
         '<p class="feature-author">' + esc(author(feat)) + ' — ' + esc(catOf(feat.cat)[lang]) + '</p>' +
         '<p class="feature-lede">' + esc(desc(feat)) + '</p>' +
         '<div class="feature-actions">' +
-          '<a class="btn btn-primary" href="#/book/' + feat.id + '">' + esc(t("sample")) + '</a>' +
+          '<button class="btn btn-primary" type="button" data-read="' + feat.id + '">' + esc(t("sample")) + '</button>' +
           '<button class="btn btn-soft" type="button" data-add="' + feat.id + '">' + esc(t("heroCta")) + '</button>' +
         '</div>' + priceBlock(feat) +
       '</div></div></section>' +
@@ -354,6 +380,7 @@
             '<input id="qty" value="1" inputmode="numeric" aria-label="' + esc(t("qty")) + '">' +
             '<button type="button" data-q="1" aria-label="+">+</button></div>' +
             '<button class="btn btn-primary" type="button" data-add="' + b.id + '" data-qty-src="qty">' + esc(t("add")) + '</button>' +
+            '<button class="btn btn-soft" type="button" data-read="' + b.id + '">' + esc(t("sample")) + '</button>' +
           '</div>' +
           '<p class="book-desc">' + esc(desc(b)) + '</p>' +
           '<dl class="specs">' +
@@ -428,6 +455,104 @@
     if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+
+  /* ---------- reading view ---------- */
+  var readerState = { id: null, pages: [], page: 0 };
+
+  function paginate(text) {
+    var words = text.split(/\s+/), pages = [], cur = "";
+    var budget = 430;
+    for (var i = 0; i < words.length; i++) {
+      if ((cur + " " + words[i]).length > budget && cur.length > 120) { pages.push(cur.trim()); cur = words[i]; }
+      else cur = cur ? cur + " " + words[i] : words[i];
+    }
+    if (cur.trim()) pages.push(cur.trim());
+    return pages.length ? pages : [text];
+  }
+
+  function openReader(id) {
+    var b = book(id);
+    if (!b) return;
+    var el = document.getElementById("reader");
+    var text = b.sampleAr || desc(b);
+    readerState.id = id;
+    readerState.pages = paginate(text);
+    readerState.page = 0;
+    document.getElementById("readerTitle").textContent = title(b);
+    document.getElementById("readerAuthor").textContent = author(b);
+    document.getElementById("readerSrc").innerHTML = b.sampleAr
+      ? esc(t("readerSource")) + ' <a href="' + b.sampleUrl + '" target="_blank" rel="noopener">' + esc(b.sampleSrc) + "</a>" +
+        (lang === "en" ? " · " + esc(t("readerArabicOnly")) : "")
+      : esc(t("readerNote"));
+    el.hidden = false;
+    document.body.classList.add("is-reading");
+    paintReader();
+    var c = document.getElementById("readerClose");
+    if (c) c.focus();
+  }
+
+  function paintReader() {
+    var st = readerState, n = st.pages.length;
+    document.getElementById("readerPage").textContent = st.pages[st.page];
+    document.getElementById("readerCount").textContent = t("pageOf") + " " + (st.page + 1) + " " + t("ofWord") + " " + n;
+    var prev = document.getElementById("readerPrev"), next = document.getElementById("readerNext");
+    prev.textContent = "→ " + t("prev");
+    next.textContent = t("next") + " ←";
+    prev.disabled = st.page === 0;
+    next.disabled = st.page >= n - 1;
+    document.getElementById("readerBar").style.width = ((st.page + 1) / n * 100) + "%";
+  }
+
+  function stepReader(d) {
+    var st = readerState;
+    var p = Math.min(Math.max(st.page + d, 0), st.pages.length - 1);
+    if (p !== st.page) { st.page = p; paintReader(); }
+  }
+
+  function closeReader() {
+    var el = document.getElementById("reader");
+    if (el) el.hidden = true;
+    document.body.classList.remove("is-reading");
+    readerState.id = null;
+  }
+
+  document.addEventListener("click", function (e) {
+    var t1 = e.target.closest ? e.target.closest("[data-read]") : null;
+    if (t1) { e.preventDefault(); openReader(parseInt(t1.getAttribute("data-read"), 10)); return; }
+    var cl = e.target.closest ? e.target.closest("#readerClose, #readerPrev, #readerNext, #reader") : null;
+    if (!cl) return;
+    if (cl.id === "readerClose" || cl.id === "reader") closeReader();
+    else if (cl.id === "readerPrev") stepReader(-1);
+    else if (cl.id === "readerNext") stepReader(1);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var el = document.getElementById("reader");
+    if (!el || el.hidden) return;
+    if (e.key === "Escape") closeReader();
+    else if (e.key === "ArrowLeft") stepReader(1);
+    else if (e.key === "ArrowRight") stepReader(-1);
+  });
+
+  /* ---------- cover tilt ---------- */
+  var TILT = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+             !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function bindTilt() {
+    if (!TILT) return;
+    document.querySelectorAll(".tile-cover, .card-cover, .feature-fig a, .book-fig img").forEach(function (el) {
+      if (el.dataset.tilt) return;
+      el.dataset.tilt = "1";
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - .5;
+        var dy = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = "perspective(760px) rotateY(" + (dx * 7).toFixed(2) + "deg) rotateX(" + (-dy * 7).toFixed(2) + "deg) translateY(-6px)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+  }
+
   /* ---------- render ---------- */
   function render() {
     var h = location.hash.replace(/^#/, "") || "/";
@@ -452,6 +577,7 @@
     }
     paintCount(); paintChips();
     revealAll();
+    bindTilt();
     window.scrollTo(0, 0);
   }
 
