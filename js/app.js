@@ -1,17 +1,24 @@
-/* Book Store — storefront app: hash router, i18n, theme, cart. No backend, demo data only. */
+/* Book Store — editorial bookshop: hash router, i18n, theme, cart. No backend, demo data only. */
 (function () {
   "use strict";
 
   var T = {
     ar: {
-      skip: "تخطي إلى المحتوى", announce: "توصيل لكل المحافظات — الشحن مجاني على الطلبات فوق 500 جنيه",
-      brandSub: "متجر كتب", searchPh: "ابحث عن كتاب أو مؤلف", cart: "السلة", allCats: "كل الأقسام",
+      skip: "تخطي إلى المحتوى", issue: "العدد ٠١ — القاهرة",
+      announce: "توصيل لكل المحافظات — الشحن مجاني على الطلبات فوق 500 جنيه",
+      brandSub: "متجر كتب عربي وإنجليزي", searchPh: "ابحث عن كتاب أو مؤلف", cart: "السلة", allCats: "كل الكتب",
       heroKicker: "اختيار المحرر", heroCta: "أضف إلى السلة", heroMore: "تفاصيل الكتاب",
+      quotes: [
+        "الحارة لا تشبه أحداً، والحارة تشبه الجميع",
+        "الذاكرة جسدٌ آخر نلبسه كلما فقدنا شيئاً",
+        "نحن نصنع عاداتنا ثم تصنعنا",
+        "الكتاب الذي لا يغيّر شيئاً فيك لم تقرأه بعد"
+      ],
       bestTitle: "الأكثر مبيعاً", bestSub: "كتب يطلبها القراء هذا الشهر", bestLink: "كل الكتب",
-      dealsTitle: "عروض وخصومات", dealsSub: "خصومات على إصدارات مختارة", dealsLink: "شاهد كل العروض",
+      dealsTitle: "عروض وخصومات", dealsSub: "إصدارات مختارة بسعر أقل", dealsLink: "شاهد كل العروض",
       catTitle: "كل الكتب", catSub: "26 كتاباً في 6 أقسام", allBooks: "كل الكتب", filters: "الفلاتر",
       inStockOnly: "المتوفر فقط", sortBy: "ترتيب", sortDefault: "الأكثر صلة", sortPriceAsc: "السعر: من الأقل",
-      sortPriceDesc: "السعر: من الأعلى", sortOff: "أعلى خصم", results: "نتيجة", noResults: "لا توجد كتب مطابقة. جرّب كلمة أخرى أو غيّر الفلتر.",
+      sortPriceDesc: "السعر: من الأعلى", sortOff: "أعلى خصم", results: "كتاب", noResults: "لا توجد كتب مطابقة. جرّب كلمة أخرى أو غيّر الفلتر.",
       crumbsHome: "الرئيسية", crumbsBooks: "الكتب", add: "أضف إلى السلة", addShort: "أضف", added: "تمت الإضافة إلى السلة",
       inStock: "متوفر في المخزون", lowStock: "باقي نسخ قليلة", outStock: "غير متوفر حالياً",
       qty: "الكمية", details: "بيانات الكتاب", author: "المؤلف", category: "القسم", pages: "عدد الصفحات",
@@ -25,17 +32,26 @@
       footShipping: "الشحن والتوصيل", footReturns: "الاستبدال والاسترجاع", footContact: "تواصل معنا",
       footHours: "السبت - الخميس، 10:00-18:00", catNovels: "روايات", catKids: "كتب أطفال", catStudy: "تعليمي",
       disclaimer: "موقع ديمو للعرض فقط — الأسعار والمخزون بيانات تجريبية، ولا تتم أي عمليات شراء حقيقية.",
-      egp: "جنيه", off: "خصم", demoCheckout: "ده موقع ديمو، مفيش شراء حقيقي."
+      egp: "جنيه", off: "خصم", demoCheckout: "ده موقع ديمو، مفيش شراء حقيقي.",
+      issueIndex: "فهرس", viewAll: "عرض الكل", closingTitle: "الفهرس كامل", closingSub: "26 كتاباً بالعربية والإنجليزية، مصنّفة في ستة أقسام.",
+      closingCta: "تصفّح الفهرس"
     },
     en: {
-      skip: "Skip to content", announce: "Delivery to all governorates — free shipping over EGP 500",
-      brandSub: "Book shop", searchPh: "Search a book or author", cart: "Cart", allCats: "All categories",
+      skip: "Skip to content", issue: "Issue 01 — Cairo",
+      announce: "Delivery to all governorates — free shipping over EGP 500",
+      brandSub: "Arabic and English bookshop", searchPh: "Search a book or author", cart: "Cart", allCats: "All books",
       heroKicker: "Editor's pick", heroCta: "Add to cart", heroMore: "Book details",
+      quotes: [
+        "The alley resembles no one, and it resembles everyone",
+        "Memory is another body we put on when we lose something",
+        "We make our habits, then our habits make us",
+        "A book that changed nothing in you is a book you have not read yet"
+      ],
       bestTitle: "Bestsellers", bestSub: "What readers are buying this month", bestLink: "All books",
-      dealsTitle: "Deals and discounts", dealsSub: "Selected editions at a lower price", dealsLink: "See all deals",
+      dealsTitle: "Deals", dealsSub: "Selected editions at a lower price", dealsLink: "See all deals",
       catTitle: "All books", catSub: "26 books across 6 categories", allBooks: "All books", filters: "Filters",
       inStockOnly: "In stock only", sortBy: "Sort", sortDefault: "Most relevant", sortPriceAsc: "Price: low to high",
-      sortPriceDesc: "Price: high to low", sortOff: "Biggest discount", results: "results", noResults: "No matching books. Try another word or clear the filter.",
+      sortPriceDesc: "Price: high to low", sortOff: "Biggest discount", results: "books", noResults: "No matching books. Try another word or clear the filter.",
       crumbsHome: "Home", crumbsBooks: "Books", add: "Add to cart", addShort: "Add", added: "Added to cart",
       inStock: "In stock", lowStock: "Only a few copies left", outStock: "Out of stock",
       qty: "Quantity", details: "Book details", author: "Author", category: "Category", pages: "Pages",
@@ -49,7 +65,9 @@
       footShipping: "Shipping and delivery", footReturns: "Returns and exchange", footContact: "Contact us",
       footHours: "Sat - Thu, 10:00-18:00", catNovels: "Novels", catKids: "Children", catStudy: "Study",
       disclaimer: "Demo site for presentation only — prices and stock are sample data and no real purchase is made.",
-      egp: "EGP", off: "off", demoCheckout: "This is a demo site, there is no real checkout."
+      egp: "EGP", off: "off", demoCheckout: "This is a demo site, there is no real checkout.",
+      issueIndex: "Index", viewAll: "View all", closingTitle: "The full index", closingSub: "26 books in Arabic and English, across six sections.",
+      closingCta: "Browse the index"
     }
   };
 
@@ -68,6 +86,7 @@
   function money(n) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(n); }
   function finalPrice(b) { return b.off ? Math.round(b.price * (100 - b.off) / 100) : b.price; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function readCart() {
     try { var c = JSON.parse(localStorage.getItem(LS_CART) || "[]"); return Array.isArray(c) ? c : []; } catch (e) { return []; }
@@ -93,65 +112,117 @@
     img.parentNode.replaceChild(d, img);
   };
 
-  function coverHtml(b, boxClass) {
-    return '<div class="' + boxClass + '">' +
-      '<img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)">' +
-      (b.off ? '<span class="badge">-' + b.off + '%</span>' : '') + '</div>';
+  function coverHtml(b, cls) {
+    return '<div class="cover ' + (cls || "") + '"><img src="' + b.cover + '" alt="' + esc(title(b)) +
+      '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>';
+  }
+  function priceHtml(b, size) {
+    return '<span class="price ' + (size || "price-sm") + '">' + money(finalPrice(b)) +
+      ' <small>' + t("egp") + '</small></span>' +
+      (b.off ? '<span class="price-old num">' + money(b.price) + '</span><span class="off-flag">-' + b.off + '%</span>' : '');
   }
 
-  function priceHtml(b, cls) {
-    var p = finalPrice(b);
-    return '<span class="' + (cls || "card-price") + '">' +
-      '<span class="price">' + money(p) + ' <small>' + t("egp") + '</small></span>' +
-      (b.off ? '<span class="price-old">' + money(b.price) + '</span>' : '') + '</span>';
+  /* ---------- building blocks ---------- */
+  function secTop(num, titleTxt, subTxt, linkHref, linkTxt) {
+    return '<div class="sec-top"><span class="sec-num">' + num + '</span>' +
+      '<div class="sec-head-txt"><h2 class="sec-title">' + titleTxt + '</h2>' +
+      (subTxt ? '<p class="sec-sub">' + subTxt + '</p>' : '') + '</div>' +
+      (linkHref ? '<a class="link" href="' + linkHref + '">' + linkTxt + ' →</a>' : '') + '</div>';
   }
 
-  function cardHtml(b) {
-    return '<a class="card" href="#/book/' + b.id + '">' + coverHtml(b, "card-cover") +
-      '<p class="card-cat">' + esc(catOf(b.cat)[lang]) + '</p>' +
-      '<h3 class="card-title">' + esc(title(b)) + '</h3>' +
-      '<p class="card-author">' + esc(author(b)) + '</p>' +
-      '<div class="card-foot">' + priceHtml(b) +
-      '<button class="add-mini" type="button" data-add="' + b.id + '" aria-label="' + t("add") + '">' + t("addShort") + '</button></div></a>';
+  function rowsHtml(list) {
+    return '<div class="rows">' + list.map(function (b, i) {
+      return '<a class="row" href="#/book/' + b.id + '">' +
+        '<span class="row-n num">' + pad(i + 1) + '</span>' +
+        '<span><span class="row-title">' + esc(title(b)) + '</span>' +
+        '<span class="row-meta">' + esc(author(b)) + ' — ' + esc(catOf(b.cat)[lang]) + '</span></span>' +
+        '<span class="row-end">' + priceHtml(b) + '</span></a>';
+    }).join("") + '</div>';
   }
 
-  function dealHtml(b) {
-    return '<a class="deal" href="#/book/' + b.id + '">' + coverHtml(b, "deal-cover") +
-      '<div class="deal-body"><h3 class="deal-title">' + esc(title(b)) + '</h3>' +
-      '<p class="deal-author">' + esc(author(b)) + '</p>' +
-      '<div class="deal-price"><span class="price">' + money(finalPrice(b)) + ' <small>' + t("egp") + '</small></span>' +
-      '<span class="price-old">' + money(b.price) + '</span></div></div></a>';
+  function indexHtml(list, startAt) {
+    return '<div class="index">' + list.map(function (b, i) {
+      return '<div class="index-row">' +
+        '<span class="index-n num">' + pad((startAt || 0) + i + 1) + '</span>' +
+        '<a class="index-cover" href="#/book/' + b.id + '"><img src="' + b.cover + '" alt="' + esc(title(b)) +
+          '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></a>' +
+        '<div><a class="index-title" href="#/book/' + b.id + '">' + esc(title(b)) + '</a>' +
+        '<p class="index-author">' + esc(author(b)) + '</p></div>' +
+        '<span class="index-cat">' + esc(catOf(b.cat)[lang]) + '</span>' +
+        '<span class="index-price">' + priceHtml(b) + '</span>' +
+        '<button class="index-add" type="button" data-add="' + b.id + '" aria-label="' + t("add") + '">+ ' + t("addShort") + '</button>' +
+        '</div>';
+    }).join("") + '</div>';
+  }
+
+  function railItem(b) {
+    return '<a class="rail-item" href="#/book/' + b.id + '">' + coverHtml(b) +
+      '<h3>' + esc(title(b)) + '</h3><p>' + esc(author(b)) + '</p>' +
+      '<div class="rail-foot">' + priceHtml(b) + '</div></a>';
   }
 
   /* ---------- views ---------- */
   function heroHtml() {
     var b = book(24);
-    return '<section class="hero"><div class="hero-card">' +
-      '<div class="hero-cover"><img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>' +
-      '<div class="hero-body"><span class="hero-kicker">' + t("heroKicker") + '</span>' +
-      '<h1 class="hero-title">' + esc(title(b)) + '</h1>' +
-      '<p class="hero-author">' + esc(author(b)) + ' · ' + esc(catOf(b.cat)[lang]) + '</p>' +
-      '<p class="hero-desc">' + esc(desc(b)) + '</p>' +
-      '<div class="hero-meta"><span class="price">' + money(finalPrice(b)) + ' <small>' + t("egp") + '</small></span>' +
-      '<span class="price-old">' + money(b.price) + '</span>' +
-      (b.off ? '<span class="save">' + t("off") + ' ' + b.off + '%</span>' : '') + '</div>' +
-      '<div class="hero-cta"><button class="btn btn-primary" type="button" data-add="' + b.id + '">' + t("heroCta") + '</button>' +
-      '<a class="btn btn-ghost" href="#/book/' + b.id + '">' + t("heroMore") + '</a></div></div></div></section>';
+    return '<section class="hero"><div class="shell hero-in">' +
+      '<div class="hero-copy"><div class="hero-kicker"><span class="label label-accent">' + t("heroKicker") + '</span>' +
+      '<span class="label">' + esc(catOf(b.cat)[lang]) + ' — ' + pad(b.id) + '</span></div>' +
+      '<h1 class="display">' + esc(title(b)) + '</h1>' +
+      '<p class="hero-lede">' + esc(desc(b)) + '</p>' +
+      '<div class="hero-meta">' + priceHtml(b, "price-lg") + '</div>' +
+      '<div class="hero-cta"><button class="btn btn-solid" type="button" data-add="' + b.id + '">' + t("heroCta") + '</button>' +
+      '<a class="link" href="#/book/' + b.id + '">' + t("heroMore") + ' →</a></div></div>' +
+      '<figure class="hero-figure">' + coverHtml(b) +
+      '<figcaption><span class="label">' + esc(author(b)) + '</span><span class="label num">' + b.pages + ' p</span></figcaption></figure>' +
+      '</div></section>';
+  }
+
+  function marqueeHtml() {
+    var q = T[lang].quotes || T.ar.quotes;
+    var one = q.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join("");
+    return '<div class="marquee"><div class="marquee-in">' + one + one + '</div></div>';
+  }
+
+  function categorySec(num, key, opts) {
+    var list = BOOKS.filter(function (b) { return b.cat === key; });
+    var lead = list[0], rest = list.slice(1);
+    var c = catOf(key);
+    var inner;
+    if (opts === "rev") {
+      inner = '<div class="spread spread-rev"><div>' + rowsHtml(rest) + '</div>' +
+        '<figure class="spread-figure">' + coverHtml(lead) +
+        '<figcaption><span class="label">' + esc(author(lead)) + '</span><span class="label num">' + lead.pages + ' p</span></figcaption></figure></div>';
+    } else {
+      inner = '<div class="spread"><figure class="spread-figure">' + coverHtml(lead) +
+        '<figcaption><span class="label">' + esc(author(lead)) + '</span><span class="label num">' + lead.pages + ' p</span></figcaption></figure>' +
+        '<div>' + rowsHtml(rest) + '</div></div>';
+    }
+    return '<section class="sec"><div class="shell">' +
+      secTop(num, c[lang], list.length + " " + t("results"), "#/books?cat=" + key, t("viewAll")) + inner + '</div></section>';
   }
 
   function homeView() {
     var best = [7, 12, 24, 3, 9, 20, 13, 23].map(book).filter(Boolean);
-    var deals = BOOKS.filter(function (b) { return b.off >= 20; });
-    return heroHtml() +
-      '<section class="sec"><div class="sec-head"><div><h2 class="sec-title">' + t("bestTitle") + '</h2>' +
-      '<p class="sec-sub">' + t("bestSub") + '</p></div><a class="sec-link" href="#/books">' + t("bestLink") + ' ←</a></div>' +
-      '<div class="grid">' + best.map(cardHtml).join("") + '</div></section>' +
-      '<section class="sec"><div class="sec-head"><div><h2 class="sec-title">' + t("dealsTitle") + '</h2>' +
-      '<p class="sec-sub">' + t("dealsSub") + '</p></div><a class="sec-link" href="#/books?sort=off">' + t("dealsLink") + ' ←</a></div>' +
-      '<div class="deals">' + deals.map(dealHtml).join("") + '</div></section>' +
-      '<section class="sec"><div class="sec-head"><div><h2 class="sec-title">' + t("catTitle") + '</h2>' +
-      '<p class="sec-sub">' + t("catSub") + '</p></div><a class="sec-link" href="#/books">' + t("bestLink") + ' ←</a></div>' +
-      '<div class="grid">' + BOOKS.slice(0, 8).map(cardHtml).join("") + '</div></section>';
+    var deals = BOOKS.filter(function (b) { return b.off >= 20; }).slice(0, 4);
+    var kids = BOOKS.filter(function (b) { return b.cat === "kids"; });
+    return heroHtml() + marqueeHtml() +
+      categorySec("01", "novels") +
+      categorySec("02", "self", "rev") +
+      '<section class="sec"><div class="shell">' +
+        secTop("03", catOf("kids")[lang], kids.length + " " + t("results"), "#/books?cat=kids", t("viewAll")) +
+        '<div class="rail">' + kids.map(railItem).join("") + '</div></div></section>' +
+      '<section class="sec"><div class="shell">' +
+        secTop("04", t("bestTitle"), t("bestSub"), "#/books", t("bestLink")) +
+        indexHtml(best, 0) + '</div></section>' +
+      '<section class="sec"><div class="shell">' +
+        secTop("05", t("dealsTitle"), t("dealsSub"), "#/books?sort=off", t("dealsLink")) +
+        '<div class="rail">' + deals.map(railItem).join("") + '</div></div></section>' +
+      '<section class="sec closing"><div class="shell closing-in">' +
+        '<div><span class="label">' + t("issueIndex") + '</span>' +
+        '<h2 class="display display-sm">' + t("closingTitle") + '</h2>' +
+        '<p class="hero-lede">' + t("closingSub") + '</p></div>' +
+        '<a class="btn btn-solid" href="#/books">' + t("closingCta") + '</a>' +
+      '</div></section>';
   }
 
   function filtered() {
@@ -174,77 +245,85 @@
     var list = filtered();
     var counts = {};
     BOOKS.forEach(function (b) { counts[b.cat] = (counts[b.cat] || 0) + 1; });
-    var filters = '<aside class="filters"><h3>' + t("filters") + '</h3><div class="filter-list">' +
-      '<button type="button" data-cat="" class="' + (state.cat ? "" : "is-on") + '"><span>' + t("allCats") + '</span><span class="n">' + BOOKS.length + '</span></button>' +
+    var filters = '<div class="filtergroup">' +
+      '<button type="button" data-cat="" class="fbtn' + (state.cat ? "" : " is-on") + '">' + t("allCats") +
+      '<span class="n num">' + BOOKS.length + '</span></button>' +
       CATEGORIES.map(function (c) {
-        return '<button type="button" data-cat="' + c.key + '" class="' + (state.cat === c.key ? "is-on" : "") + '"><span>' + c[lang] + '</span><span class="n">' + (counts[c.key] || 0) + '</span></button>';
-      }).join("") + '</div>' +
-      '<label class="check"><input type="checkbox" id="inStock"' + (state.inStock ? " checked" : "") + '> ' + t("inStockOnly") + '</label></aside>';
+        return '<button type="button" data-cat="' + c.key + '" class="fbtn' + (state.cat === c.key ? " is-on" : "") + '">' + c[lang] +
+          '<span class="n num">' + (counts[c.key] || 0) + '</span></button>';
+      }).join("") + '</div>';
 
-    return '<div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a> <span>/</span> <span>' + t("crumbsBooks") + '</span></div>' +
+    return '<div class="shell"><div class="page-head"><div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a><span>/</span><span>' + t("crumbsBooks") + '</span></div>' +
       '<h1 class="page-title">' + (state.cat ? catOf(state.cat)[lang] : t("catTitle")) + '</h1>' +
-      '<p class="page-sub">' + list.length + ' ' + t("results") + (state.q ? ' — "' + esc(state.q) + '"' : '') + '</p>' +
-      '<div class="cat-layout">' + filters + '<div>' +
-      '<div class="toolbar"><span class="count">' + list.length + ' / ' + BOOKS.length + '</span>' +
-      '<select id="sortSel">' +
+      '<p class="page-sub">' + list.length + ' ' + t("results") + (state.q ? ' — "' + esc(state.q) + '"' : '') + '</p></div>' +
+      '<div class="filterbar">' + filters +
+      '<div class="filtertools"><label class="check"><input type="checkbox" id="inStock"' + (state.inStock ? " checked" : "") + '> ' + t("inStockOnly") + '</label>' +
+      '<select class="sortsel" id="sortSel" aria-label="' + t("sortBy") + '">' +
       [["default", t("sortDefault")], ["price-asc", t("sortPriceAsc")], ["price-desc", t("sortPriceDesc")], ["off", t("sortOff")]].map(function (o) {
         return '<option value="' + o[0] + '"' + (state.sort === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
-      }).join("") + '</select></div>' +
-      (list.length ? '<div class="grid">' + list.map(cardHtml).join("") + '</div>' : '<div class="empty">' + t("noResults") + '</div>') +
-      '</div></div>';
+      }).join("") + '</select></div></div>' +
+      '<div class="resultline"><span>' + t("issueIndex") + '</span><span class="num">' + list.length + ' / ' + BOOKS.length + '</span></div>' +
+      (list.length ? indexHtml(list, 0) : '<div class="empty">' + t("noResults") + '</div>') +
+      '</div>';
   }
 
   function bookView(id) {
     var b = book(id);
-    if (!b) return '<div class="empty">' + t("noResults") + '</div>';
+    if (!b) return '<div class="shell"><div class="empty">' + t("noResults") + '</div></div>';
     var related = BOOKS.filter(function (x) { return x.cat === b.cat && x.id !== b.id; }).slice(0, 4);
     var stockLine = b.stock === 0 ? '<p class="stock low">' + t("outStock") + '</p>' :
-      '<p class="stock' + (b.stock < 10 ? " low" : "") + '">' + (b.stock < 10 ? t("lowStock") : t("inStock")) + ' — ' + b.stock + ' ' + t("copies") + '</p>';
-    return '<div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a> <span>/</span> <a href="#/books">' + t("crumbsBooks") + '</a> <span>/</span> <a href="#/books?cat=' + b.cat + '">' + catOf(b.cat)[lang] + '</a></div>' +
-      '<div class="book"><div class="book-cover"><img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>' +
-      '<div class="book-info"><h1>' + esc(title(b)) + '</h1>' +
-      '<p class="byline">' + esc(author(b)) + ' · ' + esc(catOf(b.cat)[lang]) + '</p>' +
+      '<p class="stock' + (b.stock < 10 ? " low" : "") + '">' + (b.stock < 10 ? t("lowStock") : t("inStock")) + ' — <span class="num">' + b.stock + '</span> ' + t("copies") + '</p>';
+    return '<div class="shell"><div class="page-head"><div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a><span>/</span><a href="#/books">' + t("crumbsBooks") + '</a><span>/</span><a href="#/books?cat=' + b.cat + '">' + catOf(b.cat)[lang] + '</a></div></div>' +
+      '<div class="book"><figure class="book-figure">' + coverHtml(b) +
+      '<figcaption><span class="label num">' + esc(b.isbn) + '</span><span class="label num">' + b.pages + ' p</span></figcaption></figure>' +
+      '<div><span class="label label-accent">' + esc(catOf(b.cat)[lang]) + '</span>' +
+      '<h1>' + esc(title(b)) + '</h1>' +
+      '<p class="byline">' + esc(author(b)) + ' <span>— ' + esc(catOf(b.cat)[lang]) + '</span></p>' +
       '<p class="desc">' + esc(desc(b)) + '</p>' +
-      '<div class="book-buy"><div class="book-price-row"><span class="price">' + money(finalPrice(b)) + ' <small>' + t("egp") + '</small></span>' +
-      (b.off ? '<span class="price-old">' + money(b.price) + '</span><span class="save">' + t("off") + ' ' + b.off + '%</span>' : '') + '</div>' +
-      stockLine +
-      '<div class="buy-row"><div class="qty"><button type="button" data-q="-1">−</button><input id="qty" type="text" value="1" inputmode="numeric" aria-label="' + t("qty") + '"><button type="button" data-q="1">+</button></div>' +
-      '<button class="btn btn-primary" type="button" data-add="' + b.id + '" data-qty-src="qty">' + t("add") + '</button></div></div>' +
+      '<div class="buy"><div class="buy-price">' + priceHtml(b, "price-lg") + '</div>' + stockLine +
+      '<div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="−">−</button>' +
+      '<input id="qty" type="text" value="1" inputmode="numeric" aria-label="' + t("qty") + '">' +
+      '<button type="button" data-q="1" aria-label="+">+</button></div>' +
+      '<button class="btn btn-solid" type="button" data-add="' + b.id + '" data-qty-src="qty">' + t("add") + '</button></div></div>' +
       '<table class="spec"><caption class="sr-only">' + t("details") + '</caption>' +
       '<tr><th>' + t("author") + '</th><td>' + esc(author(b)) + '</td></tr>' +
       '<tr><th>' + t("category") + '</th><td>' + esc(catOf(b.cat)[lang]) + '</td></tr>' +
-      '<tr><th>' + t("pages") + '</th><td>' + b.pages + '</td></tr>' +
-      '<tr><th>' + t("isbn") + '</th><td>' + esc(b.isbn) + '</td></tr>' +
-      '<tr><th>' + t("stock") + '</th><td>' + b.stock + ' ' + t("copies") + '</td></tr></table>' +
+      '<tr><th>' + t("pages") + '</th><td class="num">' + b.pages + '</td></tr>' +
+      '<tr><th>' + t("isbn") + '</th><td class="num">' + esc(b.isbn) + '</td></tr>' +
+      '<tr><th>' + t("stock") + '</th><td class="num">' + b.stock + '</td></tr></table>' +
       '</div></div>' +
-      (related.length ? '<section class="sec"><div class="sec-head"><h2 class="sec-title">' + t("related") + '</h2></div>' +
-        '<div class="grid">' + related.map(cardHtml).join("") + '</div></section>' : '');
+      (related.length ? '<section class="sec"><div class="sec-top"><span class="sec-num">—</span>' +
+        '<div class="sec-head-txt"><h2 class="sec-title">' + t("related") + '</h2></div>' +
+        '<a class="link" href="#/books?cat=' + b.cat + '">' + t("viewAll") + ' →</a></div>' +
+        '<div class="rail">' + related.map(railItem).join("") + '</div></section>' : '') +
+      '</div>';
   }
 
   function cartView() {
-    if (!cart.length) return '<h1 class="page-title">' + t("cartTitle") + '</h1><div class="empty"><p>' + t("cartEmpty") + '</p><a class="btn btn-primary" href="#/books">' + t("cartEmptyCta") + '</a></div>';
+    if (!cart.length) return '<div class="shell"><div class="page-head"><h1 class="page-title">' + t("cartTitle") + '</h1></div>' +
+      '<div class="empty"><p>' + t("cartEmpty") + '</p><p style="margin-top:18px"><a class="btn btn-solid" href="#/books">' + t("cartEmptyCta") + '</a></p></div></div>';
     var sub = 0;
     var lines = cart.map(function (line) {
       var b = book(line.id); if (!b) return "";
       var p = finalPrice(b) * line.qty; sub += p;
-      return '<div class="cart-line"><div class="thumb"><img src="' + b.cover + '" alt="' + esc(title(b)) + '" data-t="' + esc(title(b)) + '" onerror="coverFail(this)"></div>' +
+      return '<div class="cart-line">' + coverHtml(b) +
         '<div><h4>' + esc(title(b)) + '</h4><p class="meta">' + esc(author(b)) + '</p>' +
-        '<div class="qty" style="margin-top:6px"><button type="button" data-cq="' + b.id + '" data-d="-1">−</button>' +
+        '<div class="qty"><button type="button" data-cq="' + b.id + '" data-d="-1" aria-label="−">−</button>' +
         '<input type="text" value="' + line.qty + '" readonly aria-label="' + t("qty") + '">' +
-        '<button type="button" data-cq="' + b.id + '" data-d="1">+</button></div></div>' +
-        '<div style="text-align:end"><div class="line-price">' + money(p) + ' ' + t("egp") + '</div>' +
+        '<button type="button" data-cq="' + b.id + '" data-d="1" aria-label="+">+</button></div></div>' +
+        '<div class="cart-end"><div class="line-price">' + money(p) + ' ' + t("egp") + '</div>' +
         '<button class="link-x" type="button" data-del="' + b.id + '">' + t("remove") + '</button></div></div>';
     }).join("");
     var ship = sub >= 500 ? 0 : 50;
-    return '<div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a> <span>/</span> <span>' + t("cartTitle") + '</span></div>' +
-      '<h1 class="page-title">' + t("cartTitle") + '</h1><p class="page-sub">' + t("cartSub") + '</p>' +
-      '<div class="cart-layout"><div class="cart-list">' + lines + '</div>' +
+    return '<div class="shell"><div class="page-head"><div class="crumbs"><a href="#/">' + t("crumbsHome") + '</a><span>/</span><span>' + t("cartTitle") + '</span></div>' +
+      '<h1 class="page-title">' + t("cartTitle") + '</h1><p class="page-sub">' + t("cartSub") + '</p></div>' +
+      '<div class="cart"><div>' + lines + '</div>' +
       '<aside class="summary"><h3>' + t("summary") + '</h3>' +
       '<div class="sum-row"><span>' + t("subtotal") + '</span><span>' + money(sub) + ' ' + t("egp") + '</span></div>' +
       '<div class="sum-row"><span>' + t("shipping") + '</span><span>' + (ship ? money(ship) + ' ' + t("egp") : t("free")) + '</span></div>' +
       '<div class="sum-row total"><span>' + t("total") + '</span><span>' + money(sub + ship) + ' ' + t("egp") + '</span></div>' +
-      '<button class="btn btn-primary btn-block" type="button" id="checkoutBtn" style="margin-top:6px">' + t("checkout") + '</button>' +
-      '<p class="sec-sub" style="margin-top:10px">' + t("checkoutNote") + '</p></aside></div>';
+      '<button class="btn btn-solid btn-block" type="button" id="checkoutBtn">' + t("checkout") + '</button>' +
+      '<p class="note">' + t("checkoutNote") + '</p></aside></div></div>';
   }
 
   /* ---------- render ---------- */
@@ -279,9 +358,9 @@
     var active = "";
     var m = h.match(/cat=([a-z]+)/);
     if (m) active = m[1];
-    row.innerHTML = '<a class="chip' + (active ? "" : " is-on") + '" href="#/books">' + t("allCats") + '</a>' +
+    row.innerHTML = '<a class="' + (active ? "" : "is-on") + '" href="#/books">' + t("allBooks") + '</a>' +
       CATEGORIES.map(function (c) {
-        return '<a class="chip' + (active === c.key ? " is-on" : "") + '" href="#/books?cat=' + c.key + '">' + c[lang] + '</a>';
+        return '<a class="' + (active === c.key ? "is-on" : "") + '" href="#/books?cat=' + c.key + '">' + c[lang] + '</a>';
       }).join("");
   }
 
@@ -355,7 +434,6 @@
     toast(t("added"));
   }
 
-  /* global click: add-to-cart buttons */
   document.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest("[data-add]") : null;
     if (!btn) return;
@@ -370,7 +448,6 @@
     addToCart(id, qty);
   });
 
-  /* header controls */
   function applyChrome() {
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
