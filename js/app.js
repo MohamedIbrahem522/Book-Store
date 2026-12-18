@@ -273,27 +273,14 @@
 
   /* the shelf a row of books stands on: one plank per row, pinned to the covers' feet */
   function fitShelves() {
+    /* books are cards now: clear any inline sizing a previous shelf layout left behind */
     document.querySelectorAll(".shelfrow").forEach(function (row) {
-      var covers = [].slice.call(row.querySelectorAll(".tile-cover"));
-      if (!covers.length) return;
-      /* books come in different sizes, so stand them all on the same line:
-         pad the shorter covers at the top until every foot meets the board */
-      covers.forEach(function (c) { c.style.paddingTop = "0px"; });
-      var hs = covers.map(function (c) {
-        var r = c.getBoundingClientRect();
-        /* before a cover loads its box still has its 2:3 ratio, so width is a safe fallback */
-        return r.height || r.width * 1.5;
-      });
-      var maxH = Math.max.apply(null, hs);
-      covers.forEach(function (c, i) {
-        var pad = Math.round(maxH - hs[i]);
-        c.style.paddingTop = pad > 0 ? pad + "px" : "0px";
-        /* a staff note is taped to the book, not to the space above it */
+      row.style.removeProperty("--cap");
+      row.querySelectorAll(".tile-cover").forEach(function (c) {
+        c.style.removeProperty("padding-top");
         var note = c.querySelector(".pick");
-        if (note) note.style.top = (pad - 8) + "px";
+        if (note) note.style.removeProperty("top");
       });
-      var drop = row.getBoundingClientRect().bottom - covers[0].getBoundingClientRect().bottom;
-      row.style.setProperty("--cap", Math.max(0, Math.round(drop) - 1) + "px");
     });
   }
   var fitTimer;
