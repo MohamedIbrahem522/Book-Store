@@ -167,25 +167,42 @@ img { max-width: 100%; display: block; }
 .cover--lg .cover-author { font-size: 13px; }
 .cover--lg .cover-mark { font-size: 11px; bottom: 16px; }
 
-/* light theme palettes: printed paper covers */
-.cover--novels   { background: linear-gradient(160deg, #7d2b2b, #4a1a1a); }
-.cover--self     { background: linear-gradient(160deg, #1f5c53, #123c36); }
-.cover--kids     { background: linear-gradient(160deg, #b06a1c, #7c4512); }
-.cover--study    { background: linear-gradient(160deg, #2f4a7a, #1c2f52); }
-.cover--religion { background: linear-gradient(160deg, #2c5c3b, #173a24); }
-.cover--history  { background: linear-gradient(160deg, #5a4a2f, #33291a); }
-/* dark theme palettes: muted cloth covers */
-[data-theme="dark"] .cover--novels   { background: linear-gradient(160deg, #52232a, #2c1216); }
-[data-theme="dark"] .cover--self     { background: linear-gradient(160deg, #1b4741, #0e2823); }
-[data-theme="dark"] .cover--kids     { background: linear-gradient(160deg, #6d4718, #3d2709); }
-[data-theme="dark"] .cover--study    { background: linear-gradient(160deg, #24365a, #131f33); }
-[data-theme="dark"] .cover--religion { background: linear-gradient(160deg, #1f4230, #0f2418); }
-[data-theme="dark"] .cover--history  { background: linear-gradient(160deg, #3f3624, #241e14); }
-[data-theme="dark"] .cover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 6px 16px rgba(0, 0, 0, .5); }
+/* cloth colour per category, tone shifted per book so a shelf is never one flat colour */
+.cover {
+  --h: 355; --s: 42%; --l: 33%; --dl: 0%;
+  background:
+    linear-gradient(160deg,
+      hsl(var(--h) var(--s) calc(var(--l) + var(--dl))),
+      hsl(var(--h) calc(var(--s) - 4%) calc(var(--l) - 15% + var(--dl))));
+}
+.cover--novels   { --h: 355; }
+.cover--self     { --h: 172; --s: 38%; }
+.cover--kids     { --h: 28;  --s: 58%; }
+.cover--study    { --h: 218; --s: 40%; }
+.cover--religion { --h: 140; --s: 33%; }
+.cover--history  { --h: 38;  --s: 30%; }
+[data-theme="dark"] .cover { --s: 26%; --l: 25%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 6px 16px rgba(0, 0, 0, .5); }
+
+/* per-book variation: tone, spine, frame and title treatment */
+.cover.v0 { --dl: 0%; }
+.cover.v1 { --dl: 8%; }
+.cover.v2 { --dl: -7%; }
+.cover.v3 { --dl: 13%; }
+.cover.v4 { --dl: -11%; }
+.cover.v1 .cover-spine { width: 11px; }
+.cover.v3 .cover-spine { width: 6px; opacity: .8; }
+.cover.v1 .cover-frame { inset: 9px 9px 24px; }
+.cover.v3 .cover-frame { inset: 16px 15px 30px; }
+.cover.v2 .cover-title { text-align: start; }
+.cover.v4 .cover-rule { display: none; }
+.cover.v4 .cover-title { letter-spacing: .01em; }
+.cover.v3 .cover-rule { width: 46px; }
+.cover.v1 .cover-imprint { inset-inline-start: 18px; text-align: start; }
 
 /* ---------- deals strip ---------- */
 .deal-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
 .deal {
+  position: relative;
   display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 10px; text-decoration: none; box-shadow: var(--shadow);
 }
@@ -515,3 +532,7 @@ h1, h2, .brand-word, .block-head h2, .shop-head h1, .detail-body h1, .page-title
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 [data-theme="dark"] .featured { background: var(--surface-2); }
+
+.deal .badge-off { top: 8px; inset-inline-start: 8px; font-size: 10.5px; padding: 1px 5px; }
+.deal .price-old { margin-inline-start: 2px; }
+.deal-price { margin-inline-end: 12px; }
