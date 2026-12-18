@@ -73,7 +73,7 @@
 
   var LS_THEME = "bookstore-theme", LS_LANG = "bookstore-lang", LS_CART = "bookstore-cart";
   var lang = localStorage.getItem(LS_LANG) || "ar";
-  var theme = localStorage.getItem(LS_THEME) || "light";
+  var theme = localStorage.getItem(LS_THEME) === "light" ? "light" : "dark";
   var cart = readCart();
   var state = { q: "", cat: "", inStock: false, sort: "default" };
 
@@ -750,10 +750,16 @@
     addToCart(id, qty);
   });
 
+  function paintTheme() {
+    document.documentElement.setAttribute("data-theme", theme);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute("content", theme === "dark" ? "#141110" : "#faf6ef");
+  }
+
   function applyChrome() {
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    document.documentElement.setAttribute("data-theme", theme);
+    paintTheme();
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     document.querySelectorAll(".lang-switch span").forEach(function (sp) {
@@ -765,7 +771,7 @@
   document.getElementById("themeToggle").addEventListener("click", function () {
     theme = theme === "dark" ? "light" : "dark";
     localStorage.setItem(LS_THEME, theme);
-    document.documentElement.setAttribute("data-theme", theme);
+    paintTheme();
   });
 
   document.getElementById("langSwitch").addEventListener("click", function () {
