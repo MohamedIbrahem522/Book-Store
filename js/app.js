@@ -342,7 +342,7 @@
           '<button class="btn btn-primary" type="button" data-read="' + feat.id + '">' + esc(t("sample")) + '</button>' +
           '<button class="btn btn-soft" type="button" data-add="' + feat.id + '">' + esc(t("heroCta")) + '</button>' +
         '</div>' + priceBlock(feat) +
-      '</div></div></section>' +
+      '</div><div class="hero-board" aria-hidden="true"></div></div></section>' +
 
       '<section class="wall rv"><div class="wall-in">' +
         wallHtml(wall) +
