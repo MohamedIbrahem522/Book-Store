@@ -861,3 +861,41 @@ input[type="submit"]:hover {
 .na {
   color: #091631;
 }
+
+/********************(responsive: phones and small tablets)********************/
+@media (max-width: 768px) {
+  section {
+    height: auto;
+  }
+  section .fristsec {
+    flex-direction: column;
+    top: 0;
+    padding-top: 90px;
+  }
+  section .fristsec h1 {
+    width: auto;
+    max-width: 92vw;
+    font-size: 38px;
+    left: 0;
+    top: 0;
+  }
+  .fristsec_img {
+    height: 300px;
+    margin-top: 16px;
+  }
+  section .fristsec .fristsec_img img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+  }
+  section nav .logo {
+    width: auto;
+  }
+  section nav .logo h1 {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+}
