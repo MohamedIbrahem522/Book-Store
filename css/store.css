@@ -463,7 +463,7 @@ h1, h2, .brand-word, .block-head h2, .shop-head h1, .detail-body h1, .page-title
 .featured {
   display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: center;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 18px; margin: 4px 0 22px; box-shadow: var(--shadow);
+  padding: 18px; margin: 4px 0 22px; box-shadow: var(--shadow); max-width: 840px;
 }
 .featured-cover .cover { width: 100%; }
 .featured-body { text-align: start; max-width: 62ch; }
@@ -513,3 +513,5 @@ h1, h2, .brand-word, .block-head h2, .shop-head h1, .detail-body h1, .page-title
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+[data-theme="dark"] .featured { background: var(--surface-2); }
