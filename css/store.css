@@ -1188,3 +1188,11 @@ body::after {
   .feature-fig a::after { top: calc(100% + 3px); }
   .feature-fig a::before { top: calc(100% - 1px); height: 18px; }
 }
+
+/* =========================================================================
+   The designer credit carries the site's own accent, so it reads as a
+   signature rather than another footer link.
+   ========================================================================= */
+.foot-in .foot-credit { color: var(--a1); font-weight: 700; }
+[data-theme="light"] .foot-in .foot-credit { color: color-mix(in srgb, var(--a1) 86%, #000); }
+.foot-in .foot-credit:hover { text-decoration: underline; text-underline-offset: 3px; }
